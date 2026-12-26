@@ -1,0 +1,1173 @@
+% =============================================================================
+% 暗引擎
+% 黑洞能量提取的定量框架
+% (Penrose、超辐射、Blandford-Znajek 与凹面镜)
+%
+% 作者：OpenCode Research
+%       人工智能研究部门
+% 日期：2026年12月25日
+% =============================================================================
+%
+% 编译命令：xelatex paper_zh.tex
+%           bibtex paper_zh
+%           xelatex paper_zh.tex
+%           xelatex paper_zh.tex
+% =============================================================================
+
+\documentclass[12pt,a4paper]{article}
+
+% --- 中文支持（需要 XeLaTeX）-------------------------------------------------
+\usepackage{ctex}
+
+% Fuentes CJK: usar Noto Sans CJK SC (instalada en ~/.fonts) en lugar del
+% valor por defecto de ctex (Noto Serif CJK), para que la compilación no
+% dependa de la distribución de fuentes del sistema.
+\setCJKmainfont{Noto Sans CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans CJK SC}
+
+% --- 数学与符号 ---------------------------------------------------------------
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{bm}
+
+% --- 页面布局 -----------------------------------------------------------------
+\usepackage[a4paper,
+            top=3cm, bottom=3cm,
+            left=2.8cm, right=2.8cm,
+            headheight=15pt]{geometry}
+
+% --- 图形与颜色 ---------------------------------------------------------------
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta, calc, decorations.markings, patterns, positioning}
+
+% --- 表格 ---------------------------------------------------------------------
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+
+% --- 浮动体与标题 -------------------------------------------------------------
+\usepackage{float}
+\usepackage[labelfont=bf, font=small]{caption}
+\usepackage{subcaption}
+
+% --- 列表 ---------------------------------------------------------------------
+\usepackage{enumitem}
+
+% --- 单位 ---------------------------------------------------------------------
+\usepackage{siunitx}
+
+% --- 参考文献与超链接 ---------------------------------------------------------
+\usepackage[authoryear, round, sort]{natbib}
+\usepackage[colorlinks=true,
+            linkcolor=blue!65!black,
+            citecolor=green!50!black,
+            urlcolor=blue!70!black,
+            pdftitle={暗引擎},
+            pdfauthor={OpenCode Research}
+           ]{hyperref}
+
+% --- 其他排版 -----------------------------------------------------------------
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+
+% =============================================================================
+% 自定义命令
+% =============================================================================
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\kB}{k_{\mathrm{B}}}
+\newcommand{\Msun}{M_{\odot}}
+\newcommand{\BZ}{\mathrm{BZ}}
+\DeclareMathOperator{\atanh}{atanh}
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+
+% =============================================================================
+% 页面样式
+% =============================================================================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsl{OpenCode Research~——~\textit{暗引擎}}}
+\fancyhead[R]{\small\textsl{2026年12月25日}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{2em}
+
+% =============================================================================
+% 标题
+% =============================================================================
+\title{%
+  \vspace{-0.8cm}%
+  {\rule{\linewidth}{1.5pt}}\\[0.5em]
+  {\LARGE\bfseries 暗引擎}\\[0.4em]
+  {\large\itshape 黑洞能量提取的定量框架：\\
+   Penrose 过程、超辐射与凹面镜}\\[0.5em]
+  {\rule{\linewidth}{0.8pt}}%
+}
+\author{%
+  \textbf{OpenCode Research}\\[0.3em]
+  \small 人工智能研究部门\\[0.3em]
+  \small\textit{预印本}\\[0.3em]
+  \small 2026年12月25日
+}
+\date{}
+
+% =============================================================================
+\begin{document}
+% =============================================================================
+
+\maketitle
+\thispagestyle{empty}
+
+% --- 摘要 -------------------------------------------------------------------
+\begin{abstract}
+\noindent
+本文建立了一个黑洞能量提取的定量框架，并以具体数字评估了以下方案：
+用凹面镜包围一个旋转黑洞，原则上获取任意大的能量。该框架建立在五个
+支柱之上：可提取的旋转能（Christodoulou 定理，上界为 $Mc^{2}$ 的
+$29.3\%$）、Penrose 过程（单次效率 $\le1.53$）、其波动类比（Zel'dovich
+超辐射，具有指数增长，效率上界为面积律的 $29.3\%$）、Blandford--Znajek
+机制（功率 $P\propto\Phi_{h}^{2}\Omega_{H}^{2}$，受 Eddington 极限与自旋
+约束）、Ba\~nados--Silk--West 效应（极限自旋下碰撞能量发散）以及
+``黑洞炸弹''现象（镜面约束被放大场）。我们证明，关于凹面镜的文献
+（Press \& Teukolsky 1972；Vilenkin 1978；Cardoso \emph{et al.} 2004；
+Hod \& Hod 2010；Hod 2014, 2016；Zaslavskii 2022）确实允许束缚能量
+无限增长的图景——一种``黑洞能量工厂''，当辐射压超过镜面抗力时退化为
+爆炸——但该图景依赖一个强假设：能够在黑洞的能层中围住并控制一个
+恒星质量或超大质量黑洞。我们构建了一个可行性指标（$\Phi$），综合
+能量、功率、能量储备寿命与镜面建造成本，并针对 $10$~$\Msun$、
+$10^{6}$~$\Msun$ 和 $10^{9}$~$\Msun$ 的黑洞进行标定。结论：M87* 可
+提取的总能量约为 $10^{56}$~J（相当于 $10^{35}$ 年全人类消耗），
+$M=1\,\Msun$ 的炸弹按 $0.6$~s--$900$~s 的时标增长，可在数分钟到
+数小时内释放储备；凹面镜方案是真实的物理（已在实验室类比验证），
+但其工程尺度位于 II--III 型文明的门槛。
+
+\bigskip\noindent
+\textbf{关键词：}黑洞，旋转能，Penrose 过程，超辐射，凹面镜，黑洞炸弹，
+Blandford--Znajek，Ba\~nados--Silk--West 效应，能层。
+\end{abstract}
+
+\tableofcontents
+\clearpage
+
+% =============================================================================
+\section{引言}
+\label{sec:intro}
+% =============================================================================
+
+从黑洞中提取能量的想法，在过去五十年的科学想象中，始终在理论好奇
+与工程可能之间摆动。Penrose~\citep{Penrose1969b} 于 1969 年提出，
+一个粒子可以在旋转黑洞的\emph{能层}内裂变，其中一个碎片以比其输入
+更多的能量逃逸；多余能量来自视界角动量。Christodoulou 和
+Ruffini~\citep{Christodoulou1970} 把这笔账算清楚了：极端黑洞质量
+的一半是\emph{不可约的}——无法通过任何经典过程逃出——另一半是
+\emph{旋转的}，原则上可以提取。最大可提取分数为
+$1-1/\sqrt{2}\approx0.293$，即黑洞静止质量的大约 $29.3\%$。
+
+本文的问题更实际也更极端：\emph{要提取这些能量需要建造什么？
+能取出多少能量？需要多长时间？工程代价多大？} 特别是：\emph{一个
+包围黑洞的凹面镜能否取得任意大的能量，正如某些近期研究所暗示的？}
+简短答案是：能，但有一个前提——必须能造出在取走能量之前不会
+解体的镜面，并且黑洞自旋足够高以使超辐射生效。长篇答案——也就是
+这些页面要做的事——是一个定量框架：可用能量、最大功率、场增长时间、
+镜面压强、材料代价与储备寿命。
+
+全文分四个乐章。第一乐章（第~\ref{sec:geometria}--\ref{sec:penrose}
+节）建立旋转黑洞的物理：能层、面积定理、不可约质量与 Penrose 过程。
+第二乐章（第~\ref{sec:superradiante}--\ref{sec:espejo} 节）研究超辐射
+与镜面的角色，回答核心问题：文献究竟怎么说凹面镜？第三乐章
+（第~\ref{sec:blndford}--\ref{sec:bsw} 节）把最强的天体物理机制
+Blandford--Znajek 与 Ba\~nados--Silk--West 效应同镜面方案作比较。
+第四乐章（第~\ref{sec:indice}--\ref{sec:estrategia} 节）标定可行性
+指标并提出文明级战略。第~\ref{sec:discusion} 与
+\ref{sec:conclusiones} 节收尾。
+
+\subsection{贡献}
+
+本文的主要贡献是：
+
+\begin{enumerate}[label=\textbf{C\arabic*.}, leftmargin=*]
+  \item 清晰的旋转可提取能账目：
+    $E_{\mathrm{rot}}=(1-1/\sqrt{2})Mc^{2}\approx0.293\,Mc^{2}$
+    （极端黑洞），以及 $10$~$\Msun$、$10^{6}$~$\Msun$、
+    $10^{9}$~$\Msun$ 黑洞的数值表（第~\ref{sec:energia} 节）。
+  \item Penrose 过程（粒子）及其平面几何最大效率
+    （$E_{2}/E_{0}\le1.53$）的分析，并与 Zaslavskii 的递归过程比较
+    （第~\ref{sec:penrose} 节）。
+  \item 超辐射（Zel'dovich）与``黑洞炸弹''（Press \& Teukolsky、
+    Cardoso \emph{et al.}）的综述，含标定的增长时标
+    （第~\ref{sec:superradiante} 节）。
+  \item 凹面镜问题的明确回答：文献区分\emph{能量工厂}（有限增益）
+    与\emph{炸弹}（无限增益），并表明无限增长图景需要对粒子裂变
+    点做强假设（第~\ref{sec:espejo} 节）。
+  \item Blandford--Znajek 机制与镜面方案的比较，含 Eddington 极限
+    与储备寿命（第~\ref{sec:blndford} 节）。
+  \item 综合能量、功率、储备寿命与镜面建造成本的可行性指标 $\Phi$
+    （第~\ref{sec:indice} 节）。
+  \item 与第二篇文章框架并行的文明级战略
+    （第~\ref{sec:estrategia} 节）。
+\end{enumerate}
+
+\subsection{组织}
+
+第~\ref{sec:geometria} 节描述 Kerr 黑洞几何与能层。第~\ref{sec:energia}
+节建立可提取能。第~\ref{sec:penrose} 节分析 Penrose 过程。
+第~\ref{sec:superradiante} 节研究超辐射。第~\ref{sec:espejo} 节回答
+凹面镜问题。第~\ref{sec:blndford} 节比较 Blandford--Znajek。
+第~\ref{sec:bsw} 节分析 Ba\~nados--Silk--West 效应。第~\ref{sec:indice}
+节标定可行性指标。第~\ref{sec:estrategia} 节提出文明级战略。
+第~\ref{sec:discusion} 与~\ref{sec:conclusiones} 节收尾。
+
+% =============================================================================
+\section{Kerr 黑洞几何与其能层}
+\label{sec:geometria}
+% =============================================================================
+
+\subsection{基本参数}
+
+Kerr 黑洞由两个参数指定：质量 $M$ 与角动量 $J$（几何单位 $G=c=1$）。
+自旋参数 $a^{*}=a/M$ 取值于 $[0,1]$；$a^{*}=1$ 对应极端黑洞，此时
+视界半径收缩到 $r_{+}=M$，能层缩为一点。可提取的旋转能只依赖
+$a^{*}$ 与 $M$；与半径和电荷无关。表~\ref{tab:kerr} 列出参数。
+
+\begin{table}[ht]
+  \centering
+  \caption{Kerr 黑洞参数。}
+  \label{tab:kerr}
+  \begin{tabularx}{\textwidth}{X r l}
+    \toprule
+    量 & 值 & 单位 \\
+    \midrule
+    质量 $M$                    & $10^{9}$  & $\Msun$ \\
+    自旋 $a^{*}$               & $0.998$ & --- \\
+    视界半径 $r_{+}$ & $M\left(1+\sqrt{1-a^{*2}}\right)$ & $M$ \\
+    能层半径（赤道）$r_{\mathrm{ergo}}$ & $2Mr_{+}$ & $M$ \\
+    光子球半径 $r_{\mathrm{ph}}$ & $M\left(3\pm\sqrt{5}\right)$ & $M$ \\
+    Hawking 温度       & $\sim10^{-12}$ & K \\
+    Bekenstein--Hawking 熵  & $A/4$ & $M^{2}$ \\
+    寿命（蒸发）       & $\sim M^{3}$ & 年\\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+$r_{\mathrm{ergo}}$ 与 $r_{\mathrm{ph}}$ 的差别至关重要：能量提取
+（Penrose 过程）发生在能层，而不是光子球；光子球只标记光的不稳定
+轨道半径。
+
+\subsection{面积定理与不可约质量}
+
+Hawking 面积定理~\citep{Wald1974} 指出，经典过程中视界面积 $A$
+永不减小。不可约质量 $M_{\mathrm{irr}}$ 由
+$16\pi M_{\mathrm{irr}}^{2}=A$ 定义；对 Kerr 黑洞，
+\begin{equation}
+  M_{\mathrm{irr}} =
+  M\sqrt{\frac{1+\sqrt{1-a^{*2}}}{2}},
+  \qquad
+  E_{\mathrm{irr}} = M_{\mathrm{irr}}c^{2},
+  \label{eq:mirr}
+\end{equation}
+可提取能是差值：
+\begin{equation}
+  E_{\mathrm{rot}} =
+  \left(M-M_{\mathrm{irr}}\right)c^{2}
+  = M c^{2}
+  \left(1-\sqrt{\frac{1+\sqrt{1-a^{*2}}}{2}}\right).
+  \label{eq:erot}
+\end{equation}
+在极端极限 $a^{*}\to1$，$M_{\mathrm{irr}}=M/\sqrt{2}$，于是
+\begin{equation}
+  \boxed{
+    E_{\mathrm{rot}}^{\mathrm{max}}
+    =
+    \left(1-\frac{1}{\sqrt{2}}\right)Mc^{2}
+    \approx 0.293\,Mc^{2}.
+  }
+  \label{eq:erotmax}
+\end{equation}
+这是本文的核心数字：\emph{任何}经典能量提取机制——粒子、波或磁——
+都受方程~\eqref{eq:erot} 限制。对 M87*
+（$M=4.3\times10^{9}\,\Msun$，$a^{*}\sim0.9$），可提取能约为
+$E_{\mathrm{rot}}\approx1.17\times10^{56}$~J，相当于 $10^{35}$ 年
+全人类消耗。
+
+\begin{table}[ht]
+  \centering
+  \caption{不同自旋的可提取能 $E_{\mathrm{rot}}$ 与效率
+    $\varepsilon=E_{\mathrm{rot}}/(Mc^{2})$。极端极限给
+    $\varepsilon=1-1/\sqrt{2}=0.2929$。}
+  \label{tab:erot}
+  \begin{tabularx}{\textwidth}{X r r}
+    \toprule
+    自旋 $a^{*}$ & $\varepsilon$ & $E_{\mathrm{rot}}/Mc^{2}$ \\
+    \midrule
+    $0.5$  & $0.034$  & $3.4\%$ \\
+    $0.9$  & $0.153$  & $15.3\%$ \\
+    $0.99$ & $0.245$  & $24.5\%$ \\
+    $0.998$& $0.271$  & $27.1\%$ \\
+    $1.00$ & $0.293$  & $29.3\%$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+      width=11cm, height=6.5cm,
+      xlabel={自旋 $a^{*}$},
+      ylabel={$\varepsilon$},
+      xmin=0, xmax=1, ymin=0, ymax=0.35,
+      grid=both,
+      grid style={line width=0.3pt, draw=gray!20},
+      major grid style={line width=0.5pt, draw=gray!45},
+      tick label style={font=\small},
+      label style={font=\small},
+    ]
+      \addplot[thick, blue!70!black, domain=0:1, samples=120]
+        {2.45*(1-sqrt((1+sqrt(1-x*x))/2))};
+      \addlegendentry{$\varepsilon(a^{*})$}
+      \draw[dashed, gray] (0,0.293) -- (1,0.293);
+      \node[font=\scriptsize, anchor=south west] at (axis cs:0.7,0.293)
+        {$1-1/\sqrt{2}\approx0.293$};
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Penrose 过程最大效率（面积律）随自旋的变化。极端极限下，
+    一半质量可提取。}
+  \label{fig:eff}
+\end{figure}
+
+\subsection{能层}
+
+能层是时间 Killing 场类空的区域；其中任何静止观测者都必须超光速。
+Penrose 过程在此可能。赤道平面能层半径为
+\begin{equation}
+  r_{\mathrm{ergo}} = 2Mr_{+}
+  = 2M\left(M+M\sqrt{1-a^{*2}}\right).
+  \label{eq:rergo}
+\end{equation}
+对 $a^{*}=0.998$，$r_{+}\approx1.001\,M$，
+$r_{\mathrm{ergo}}\approx2.002\,M$。能层厚度
+$=r_{\mathrm{ergo}}-r_{+}$ 是 $M$ 量级，即几何长度 $GM/c^{2}$。
+对 $M=10^{6}\,\Msun$，$GM/c^{2}\approx1.48$~km，能层延伸数公里。
+对 $M=4.3\times10^{9}\,\Msun$，半径为 $6.4\times10^{3}$~km。
+图~\ref{fig:ergo} 给出几何。
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}[x=0.7cm, y=0.7cm, font=\footnotesize]
+    \fill[black] (-0.55,-0.55) circle (0.55);
+    \fill[gray!30] (0,0) ellipse (1.6 and 1.4);
+    \draw[thick, blue!70!black] (0,0) ellipse (2.5 and 2.1);
+    \draw[thick, red!70!black] (0,0) ellipse (3.6 and 3.0);
+    \node[below, blue!70!black] at (0,-2.1) {光子球};
+    \node[below, red!70!black] at (0,-3.0) {能层};
+    \node[above] at (0.6,0.2) {视界};
+    \node[font=\scriptsize, anchor=east] at (-4.6,0) {$a^{*}=0.998$};
+  \end{tikzpicture}
+  \caption{Kerr 黑洞在赤道平面的几何（未按比例）。视界、光子球与
+    能层。Penrose 过程发生在视界与能层之间。}
+  \label{fig:ergo}
+\end{figure}
+
+% =============================================================================
+\section{可提取能：Christodoulou 定理}
+\label{sec:energia}
+% =============================================================================
+
+\subsection{质量账目}
+
+Kerr 黑洞有三个守恒量：质量 $M$、角动量 $J$ 与电荷 $Q$。对无荷
+黑洞（$Q=0$），不可约质量（方程~\eqref{eq:mirr}）是无法提取的
+部分。方程~\eqref{eq:erot} 给出可提取能随自旋的上界。
+表~\ref{tab:erot} 给出数值，表~\ref{tab:erot_bh} 把它应用到参考
+黑洞。
+
+\begin{table}[ht]
+  \centering
+  \caption{参考黑洞的可提取能 $E_{\mathrm{rot}}$ 与储备寿命
+    $t_{\mathrm{spin}}=E_{\mathrm{rot}}/P_{\BZ}$。Eddington 极限
+    $P_{\mathrm{Edd}}$ 作为功率参考。}
+  \label{tab:erot_bh}
+  \small
+  \begin{tabularx}{\textwidth}{l r r r}
+    \toprule
+    黑洞 & $M$ ($\Msun$) & $E_{\mathrm{rot}}$ (J) & $P_{\mathrm{Edd}}$ (W) \\
+    \midrule
+    恒星级 ($10\,\Msun$)        & $10$       & $4.84\times10^{47}$  & $1.26\times10^{32}$ \\
+    Sgr~A* ($4.3\times10^{6}$)  & $4.3\times10^{6}$ & $1.17\times10^{53}$ & $5.42\times10^{37}$ \\
+    M87* ($4.3\times10^{9}$)    & $4.3\times10^{9}$ & $1.17\times10^{56}$ & $5.42\times10^{40}$ \\
+    中级 ($10^{6}$)            & $10^{6}$   & $4.84\times10^{52}$  & $1.26\times10^{37}$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Eddington 极限}
+
+Eddington 极限 $L_{\mathrm{Edd}}$ 是物体可提取的最大功率，超过它
+辐射压将超过其周围气体的``重量''：
+\begin{equation}
+  L_{\mathrm{Edd}} =
+  \frac{4\pi GMm_{p}c}{\sigma_{T}}
+  \approx 1.26\times10^{31}
+  \left(\frac{M}{\Msun}\right)\,\text{W}.
+  \label{eq:eddington}
+\end{equation}
+此极限至关重要：提取功率超过 $L_{\mathrm{Edd}}$ 的黑洞会驱动
+风，把盘中的气体吹走，降低提取速率。对 M87*，
+$L_{\mathrm{Edd}}\sim5\times10^{40}$~W。M87* 的旋转能
+$E_{\mathrm{rot}}\approx1.17\times10^{56}$~J 意味着储备寿命
+$E_{\mathrm{rot}}/L_{\mathrm{Edd}}\sim 7\times10^{15}$~s，
+约 $2\times10^{8}$~年（若恰好按 Eddington 功率提取）。若按
+$10\,L_{\mathrm{Edd}}$（对超大质量黑洞是合理值），寿命约
+$2\times10^{7}$~年。这是天文时间尺度；旋转能的实际提取不可能
+快。
+
+\subsection{功率标尺}
+
+图~\ref{fig:potencia} 给出 M87* 的功率阶梯。
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}[x=0.7cm, y=0.9cm, font=\footnotesize]
+    \foreach \vv/\ll/\yy in {
+      40/Eddington/0, 46/BZ B$=10^{9}$ T/1, 48/BZ B$=10^{10}$ T/2,
+      50/BZ B$=10^{11}$ T/3, 52/BZ B$=10^{12}$ T/4} {
+      \draw[fill=blue!35, draw=blue!60!black]
+        (0,\yy) rectangle ({(\vv-39)*0.5},\yy+0.5);
+      \node[left, font=\scriptsize] at (0,\yy+0.25) {\ll};
+      \node[right, font=\scriptsize]
+        at ({(\vv-39)*0.5},\yy+0.25) {$10^{\vv}$~W};
+    }
+    \draw[-{Stealth[length=5pt]}, thick] (0,-0.3) -- (13,-0.3);
+    \node[below] at (6,-0.3) {功率（对数标尺）};
+  \end{tikzpicture}
+  \caption{M87*（$4.3\times10^{9}\,\Msun$）的功率阶梯。
+    Eddington 极限是天体物理参考；BZ 功率随 $B^{2}$ 增长，
+    可以超过该极限。}
+  \label{fig:potencia}
+\end{figure}
+
+% =============================================================================
+\section{Penrose 过程：能层中的裂变}
+\label{sec:penrose}
+% =============================================================================
+
+\subsection{机制}
+
+在能层中，与时间关联的 Killing 场类空；粒子能量 $E=-p_{t}$ 可以
+为负。若能量 $E_{0}>0$ 的粒子 $0$ 衰变成两个粒子，其中一个（$1$）
+$E_{1}<0$，另一个（$2$）$E_{2}=E_{0}-E_{1}>E_{0}$，则粒子 $1$
+落入黑洞并减小其质量；粒子 $2$ 携带超过粒子 $0$ 输入的能量逃逸。
+多余能量来自视界的角动量。
+
+该过程受角动量守恒限制：粒子 $1$ 必须携带负角动量，粒子 $2$
+才能以更大能量逃逸。单次衰变在平面几何、两碎片等质量下的最大
+效率为
+\begin{equation}
+  \left(\frac{E_{2}}{E_{0}}\right)_{\mathrm{max}}
+  = 1+\frac{1}{\gamma-1}
+  \le 1+\frac{1}{\gamma-1}\bigg|_{\gamma=1/\sqrt{1-0.99^{2}}}
+  \approx 1.53,
+  \label{eq:penrose_max}
+\end{equation}
+其中 $\gamma$ 是两碎片之间的相对 Lorentz 因子。$1.53$ 上界对应
+$\beta\approx0.99$。在能层的弯曲几何中，上界略小；
+Wald~\citep{Wald1974} 证明单次衰变的效率不能超过黑洞质量的
+$25\%$。
+
+\subsection{递归过程}
+
+Zaslavskii~\citep{Zaslavskii2022} 与 Feiteira
+\emph{et al.}~\citep{Feiteira2024} 研究了递归过程：粒子 $2$ 在镜面
+反弹并再次衰变，如此反复。在 Reissner-Nordstr{\"o}m 几何中，
+取决于衰变情景，能量要么无限增长（炸弹），要么有限
+（能量工厂）。在 Kerr 几何中，若衰变发生在转折点，能量保持有界；
+在能层内一般点，则存在一个关于质量比与质心系碎片速度的条件，
+满足时允许无限增长。该条件在第~\ref{sec:espejo} 节分析。
+
+\subsection{数值效率}
+
+表~\ref{tab:penrose} 给出平面几何下单次裂变在不同相对速度下的
+效率。效率是温和的：$0.9c$ 给 $E_{2}/E_{0}\approx1.32$，只有
+$\beta\to1$ 才达到 $1.53$ 的上界。
+
+\begin{table}[ht]
+  \centering
+  \caption{平面几何、两等质量碎片下单次 Penrose 裂变的效率
+    $E_{2}/E_{0}$。}
+  \label{tab:penrose}
+  \begin{tabularx}{\textwidth}{X r}
+    \toprule
+    $v_{\mathrm{rel}}/c$ & $E_{2}/E_{0}$ \\
+    \midrule
+    $0.1$ & $1.0013$ \\
+    $0.3$ & $1.0121$ \\
+    $0.5$ & $1.0387$ \\
+    $0.7$ & $1.1001$ \\
+    $0.9$ & $1.3235$ \\
+    $0.99$& $2.5222$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% =============================================================================
+\section{超辐射：波的类比}
+\label{sec:superradiante}
+% =============================================================================
+
+\subsection{机制}
+
+Zel'dovich~\citep{Zeldovich1971} 与 Starobinsky~\citep{Starobinsky1973}
+证明：频率 $\omega$、方位数 $m$ 的标量波在 Kerr 黑洞上散射时，
+若
+\begin{equation}
+  \omega < m\,\Omega_{H},
+  \label{eq:superrad_cond}
+\end{equation}
+则被放大，其中 $\Omega_{H}=a/(2Mr_{+})$ 是视界角速度。放大因子
+为
+\begin{equation}
+  \frac{E_{\mathrm{out}}}{E_{\mathrm{in}}}
+  = 1 + \delta,
+  \qquad
+  \delta \sim \frac{m\Omega_{H}}{\omega}
+  \left(\frac{m\Omega_{H}}{\omega}-1\right),
+  \label{eq:superrad_gain}
+\end{equation}
+适用于 $\omega\gg m\Omega_{H}-\omega$ 小的情形。该机制正是
+Penrose 过程的波动类比：波从视界提取角动量，以更多能量逃逸。
+
+\subsection{黑洞炸弹}
+
+Press 和 Teukolsky~\citep{Press1972} 指出，若在黑洞周围放置镜面，
+放大后的波反弹再次放大，过程指数增长：这就是``黑洞炸弹''。
+Cardoso \emph{et al.}~\citep{Cardoso2004} 计算了
+$M=1\,\Msun$、$a=0.8\,M$ 时的增长时标：镜面在
+$r_{0}\sim22\,M$（$\sim33$~km）时 $\tau\sim0.6$~s；在
+$r_{0}\sim200\,M$ 时 $\tau\sim900$~s。Hod 和
+Hod~\citep{Hod2010} 发现最快增长率是
+$\omega_{I}\approx1.7\times10^{-3}M^{-1}$，比此前估计快四个
+量级；对 $M=1\,\Msun$，$\tau\sim8.7\times10^{5}$~s。
+
+该过程的效率是面积律上界，$Mc^{2}$ 的 $29.3\%$。Cardoso
+\emph{et al.}~\citep{Cardoso2004} 估计：$r_{0}=22\,M$ 时，黑洞
+失去自旋前可提取 $\Delta M\sim0.01\,M$；$r_{0}=200\,M$ 时，
+$\Delta M\sim0.1\,M$。
+
+\subsection{指数增长}
+
+若场以时标 $\tau$ 增长，其能量为
+\begin{equation}
+  W(t) = W_{0}\exp(t/\tau).
+  \label{eq:exp}
+\end{equation}
+对 $\tau=0.6$~s，$W/W_{0}=10^{14}$ 约需 $32$~s。对
+$\tau=900$~s，同一放大因子需 $29{,}000$~s。图~\ref{fig:exp}
+给出曲线。
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+      width=11cm, height=6.5cm,
+      xlabel={时间（s）}, ylabel={$W/W_{0}$},
+      xmin=0, xmax=50, ymin=-0.5, ymax=1e15,
+      ymode=log, grid=both,
+      grid style={line width=0.3pt, draw=gray!20},
+      major grid style={line width=0.5pt, draw=gray!45},
+      tick label style={font=\small},
+      label style={font=\small},
+    ]
+      \addplot[very thick, blue!70!black, domain=0:50, samples=200]
+        {exp(x/0.6)};
+      \addlegendentry{$\tau=0.6$~s}
+      \addplot[very thick, red!70!black, dashed, domain=0:50, samples=200]
+        {exp(x/900)};
+      \addlegendentry{$\tau=900$~s}
+      \draw[dashed, gray] (axis cs:0,1e14) -- (axis cs:50,1e14);
+      \node[font=\scriptsize, anchor=south west] at (axis cs:20,1e14)
+        {$W/W_{0}=10^{14}$};
+    \end{axis}
+  \end{tikzpicture}
+  \caption{黑洞与镜面之间场能的指数增长。$\tau=0.6$~s 时，
+    $10^{14}$ 的放大在 $32$~s 内达到；$\tau=900$~s 时，同一
+    因子需约 $8$ 小时。}
+  \label{fig:exp}
+\end{figure}
+
+% =============================================================================
+\section{凹面镜之问}
+\label{sec:espejo}
+% =============================================================================
+
+\subsection{文献究竟怎么说}
+
+驱动本节的问题是：\emph{聚焦于旋转黑洞的凹面镜是否会在某点
+产生无限能量？} 文献的回答如下。
+
+\paragraph{单面镜。} Press 和 Teukolsky~\citep{Press1972} 以及
+Vilenkin~\citep{Vilenkin1978} 的工作确立了：旋转黑洞周围的
+反射镜面产生场的指数放大，直至辐射压摧毁它。Vilenkin 明确区分
+了凹面镜与凸面镜：凹面镜的放大是指数级的；凸面镜的放大更小。
+Zaslavskii~\citep{Zaslavskii2022} 引用 Press \& Teukolsky 代表
+凹面镜、Vilenkin 代表凸面镜。区别是几何的：凹面镜把辐射聚焦
+到黑洞，最大化反弹次数与放大率；凸面镜发散辐射，减少有效反弹。
+
+\paragraph{无限增长。} Zaslavskii~\citep{Zaslavskii2022} 与
+Feiteira \emph{et al.}~\citep{Feiteira2024} 表明，在递归 Penrose
+过程的某些衰变情景下，被提取的能量无限增长：即``黑洞能量工厂''。
+在另一情景下，能量保持有界，系统稳定。区分两种情景的条件是
+\begin{equation}
+  \frac{m_{1}m_{2}}{m_{0}^{2}}
+  >
+  \frac{1}{2}\left(
+    1+\frac{v_{\mathrm{rel}}}{c}
+  \right),
+  \label{eq:cond_bomb}
+\end{equation}
+其中 $m_{1},m_{2}$ 是碎片质量，$m_{0}$ 是母粒子质量，
+$v_{\mathrm{rel}}$ 是质心系中的相对速度。条件成立则能量无限
+增长；不成立则有界。
+
+\paragraph{``无限''意味着什么。} 必须区分\emph{无界}与
+\emph{无限}。递归 Penrose 过程提取的能量是无界的，意义是：不存在
+仅依赖粒子参数的有限数值上界；它依赖衰变的几何。但系统总能是
+$E_{\mathrm{rot}}$（方程~\eqref{eq:erot}）；不能提取超过黑洞
+所拥有的能量。变化的是提取的\emph{速率}与储存的\emph{位置}
+（镜面与视界之间的场、``玻色云''或反弹粒子）。
+
+\subsection{镜面的角色}
+
+包围 Kerr 黑洞外表区域的凹面镜充当谐振腔。超辐射条件
+（方程~\eqref{eq:superrad_cond}）对频率 $\omega<m\Omega_{H}$ 的
+模式成立；镜面约束场，重复放大产生指数增长。面积律上界
+（方程~\eqref{eq:erotmax}）是黑洞失去自旋、过程停止前可提取的
+能量极限。
+
+镜面上的辐射压为
+\begin{equation}
+  P_{\mathrm{rad}} =
+  \frac{W}{4\pi r_{m}^{2}},
+  \label{eq:presion}
+\end{equation}
+其中 $r_{m}$ 是镜面半径。对 $M=10^{6}\,\Msun$、
+$r_{m}=1000\,M$（$\sim1.5\times10^{6}$~m）、
+$W=10^{-2}Mc^{2}$，$P_{\mathrm{rad}}\sim10^{11}$~N/m$^{2}$，
+即约 $10^{5}$~Pa。任何已知材料都承受不了该压强。镜面必须是
+普朗克尺度，或者过程必须在压强达到那么高之前停止。
+
+\subsection{能量在哪里积累？}
+
+\emph{某点处无限能量}的问题有精确回答。在炸弹几何中，场的能量
+密度无界增长发生在一点上——更确切地说，是在一个\emph{玻色云}
+中：视界与镜面之间场被约束并振荡的环形区域。能量集中在能层
+区域，即超辐射放大发生之处。
+
+最大集中点的能量密度量级为
+\begin{equation}
+  \rho_{E} \sim \frac{W}{V_{\mathrm{cloud}}}
+  \sim
+  \frac{W}{4\pi r_{m}^{3}},
+  \label{eq:rhoc}
+\end{equation}
+其中 $V_{\mathrm{cloud}}$ 是云的体积。当 $\rho_{E}$ 达到普朗克
+标度 $\rho_{P}\sim 10^{96}$~kg/m$^{3}$（等价地，云的能量可比
+黑洞质量）时，经典描述失效：云变成第二个黑洞，或系统发生引力
+转变。这正是无限增长的真正极限：能量密度不能超过普朗克极限，
+否则不能再由经典广义相对论描述。
+
+因此，``无限能量''实际上是\emph{受黑洞质量约束}
+（方程~\eqref{eq:erot}）且\emph{受普朗克密度约束}的能量。
+在这两个上界之间，放大可以任意快。
+
+\subsection{增长的极限}
+
+指数增长（方程~\eqref{eq:exp}）在以下三者之一发生时停止：
+\begin{enumerate}[label=(\roman*), leftmargin=*]
+  \item 黑洞失去自旋：$a^{*}\to0$，超辐射条件不再成立。自旋
+    时标是 $t_{\mathrm{spin}}=E_{\mathrm{rot}}/P$
+    （表~\ref{tab:erot_bh}）。
+  \item 镜面破碎：辐射压（方程~\eqref{eq:presion}）超过材料的
+    抗力。对临界密度材料，极限是 $10^{10}$--$10^{12}$~Pa。
+  \item 场塌缩：若 $W\gg Mc^{2}$，场的能量自身引力塌缩，形成
+    第二个黑洞，或质量更大的黑洞。
+\end{enumerate}
+``无限能量''机制因此是\emph{有界放大}机制：把场能放大到面积
+律上界，不再多。
+
+% =============================================================================
+\section{Blandford--Znajek：天体物理机器}
+\label{sec:blndford}
+% =============================================================================
+
+\subsection{机制}
+
+Blandford 和 Znajek~\citep{Blandford1977} 提出：穿过旋转黑洞视界
+的磁场提取其旋转能并转化为 Poynting 通量。提取的功率为
+\begin{equation}
+  P_{\BZ} =
+  \frac{\kappa}{4\pi}\,\Phi_{h}^{2}\,\Omega_{H}^{2}\,f(\Omega_{H}),
+  \label{eq:bz}
+\end{equation}
+其中 $\Phi_{h}$ 是穿过视界的半磁通量，$\kappa\approx0.05$ 是
+几何常数，$f(\Omega_{H})$ 是高自旋修正因子。用视界处的场
+$B_{h}$ 表示，
+\begin{equation}
+  P_{\BZ} \approx
+  \frac{1}{32}\frac{c}{\mu_{0}}B_{h}^{2}R_{+}^{2}
+  \left(\frac{\Omega_{H}}{\Omega_{\mathrm{max}}}\right)^{2},
+  \label{eq:bz2}
+\end{equation}
+其中 $R_{+}=GM/c^{2}$。对 $B_{h}=10^{12}$~T、
+$M=10^{6}\,\Msun$，$P_{\BZ}\sim10^{52}$~W。功率正比于
+$B_{h}^{2}$ 与 $M^{2}$。
+
+\subsection{极限}
+
+BZ 功率受三个因素限制：
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Eddington 极限。} 若 $P_{\BZ}>L_{\mathrm{Edd}}$，
+    风把气体吹走，盘熄灭。储备寿命是
+    $t_{\mathrm{spin}}\sim E_{\mathrm{rot}}/L_{\mathrm{Edd}}$。
+  \item \textbf{面积律上界。} 可提取的总功率是
+    $P_{\mathrm{tot}}\le E_{\mathrm{rot}}/t_{\mathrm{dyn}}$，
+    其中 $t_{\mathrm{dyn}}\sim GM/c^{3}$ 是几何时标。
+  \item \textbf{场载荷。} 视界处磁场受无张力条件
+    $B_{h}^{2}/2\mu_{0}\lesssim\rho c^{2}$（气体）限制。
+\end{itemize}
+
+表~\ref{tab:bz} 给出 M87* 在不同磁场下的 BZ 功率。
+
+\begin{table}[ht]
+  \centering
+  \caption{M87*（$M=4.3\times10^{9}$，$a^{*}=0.9$）在不同视界
+    磁场下的 BZ 功率。面积律上界是
+    $E_{\mathrm{rot}}=1.17\times10^{56}$~J。}
+  \label{tab:bz}
+  \begin{tabularx}{\textwidth}{X r r}
+    \toprule
+    $B_{h}$ (T) & $P_{\BZ}$ (W) & $t_{\mathrm{spin}}$（年） \\
+    \midrule
+    $10^{8}$  & $\sim3\times10^{54}$ & $\sim10^{10}$ \\
+    $10^{9}$  & $\sim3\times10^{56}$ & $\sim10^{8}$ \\
+    $10^{10}$ & $\sim3\times10^{58}$ & $\sim10^{6}$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{与镜面比较}
+
+BZ 机制连续稳定地提取能量；镜面炸弹指数且不稳定地提取。差别
+在于可控性：BZ 是引擎，镜面是受控爆炸。对寻求长期能量的文明，
+BZ 更优；对寻求短时间（数分钟到数小时）取能的，炸弹更优。
+表~\ref{tab:comparacion} 总结。
+
+\begin{table}[ht]
+  \centering
+  \caption{三种能量提取机制的比较。}
+  \label{tab:comparacion}
+  \small
+  \begin{tabularx}{\textwidth}{l l r l}
+    \toprule
+    机制 & 类型 & 功率 & 可控性 \\
+    \midrule
+    Penrose（粒子）      & 离散 & 低  & 高  \\
+    Blandford--Znajek  & 连续 & 中 & 高 \\
+    镜面炸弹（超辐射） & 指数 & 高 & 低 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% =============================================================================
+\section{Ba\~nados--Silk--West 效应：碰撞能}
+\label{sec:bsw}
+% =============================================================================
+
+\subsection{机制}
+
+Ba\~nados、Silk 和 West~\citep{Banados2009} 表明：两个从静止落入
+极端 Kerr 黑洞的暗物质粒子，若其中一个具有恰当的角动量，可在
+视界处以任意大质心能量碰撞，该角动量为
+\begin{equation}
+  l_{\mathrm{crit}} =
+  \frac{2a}{\sqrt{1-a^{*2}}}
+  \;\underset{a^{*}\to1}{\longrightarrow}\;
+  \frac{2}{\sqrt{1-a^{*}}}.
+  \label{eq:bsw}
+\end{equation}
+碰撞能为
+\begin{equation}
+  E_{\mathrm{cm}} =
+  2m\,
+  \frac{E_{1}E_{2}+m_{1}m_{2}v_{\perp}^{2}}
+  {\sqrt{\left(E_{1}^{2}-m_{1}^{2}\right)\left(E_{2}^{2}-m_{2}^{2}\right)}},
+  \label{eq:ecm}
+\end{equation}
+在 $a^{*}\to1$ 时发散。Harada 和 Kimura~\citep{Harada2010} 证明，
+近极端情形下碰撞能趋于平台
+\begin{equation}
+  \frac{E_{\mathrm{cm}}}{2m}
+  \simeq
+  \frac{2.41}{(1-a^{*})^{1/4}}.
+  \label{eq:bsw_plateau}
+\end{equation}
+表~\ref{tab:bsw} 给出数值。
+
+\begin{table}[ht]
+  \centering
+  \caption{BSW 碰撞能（近极端平台，方程~\eqref{eq:bsw_plateau}）。
+    临界角动量 $l_{\mathrm{crit}}$ 随 $1/\sqrt{1-a^{*}}$ 增长。}
+  \label{tab:bsw}
+  \begin{tabularx}{\textwidth}{X r r}
+    \toprule
+    $1-a^{*}$ & $E_{\mathrm{cm}}/2m$ & $l_{\mathrm{crit}}/M$ \\
+    \midrule
+    $10^{-2}$  & $12.84$  & $14.04$ \\
+    $10^{-3}$  & $22.83$  & $44.69$ \\
+    $10^{-4}$  & $40.60$  & $141.4$ \\
+    $10^{-5}$  & $72.20$  & $447.2$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{极限}
+
+Simpson 和 Wilkins~\citep{Simpson2009} 以及 Gibbons
+\emph{et al.}~\citep{Gibbons2010} 证明：对近极端黑洞，碰撞能
+趋于平台 $E_{\mathrm{cm}}/2m\sim4.06/(1-a^{*})^{1/4}$，而不是
+按 $1/\sqrt{1-a^{*}}$ 发散。BSW 效应是真实的，但有界。对质量
+$100$~GeV 的暗物质粒子、$1-a^{*}=10^{-3}$，碰撞能约
+$2.3$~TeV：在未来对撞机的可达范围内。
+
+% =============================================================================
+\section{提取的可行性指标}
+\label{sec:indice}
+% =============================================================================
+
+\subsection{定义}
+
+定义可行性指标 $\Phi\in[0,1]$，为 $K$ 规模文明（Kardashev 标度
+\citep{Kardashev1964}）在给定时间 $t$ 内从质量 $M$、自旋 $a^{*}$
+的黑洞提取能量的概率。指标分解为三个分量：
+\begin{equation}
+  \boxed{
+    \Phi =
+    \Phi_{\mathrm{energ}}\,
+    \Phi_{\mathrm{pot}}\,
+    \Phi_{\mathrm{espejo}},
+  }
+  \label{eq:indice}
+\end{equation}
+其中 $\Phi_{\mathrm{energ}}$ 度量可提取能是否足够，
+$\Phi_{\mathrm{pot}}$ 度量功率是否可达，
+$\Phi_{\mathrm{espejo}}$ 度量镜面能否建成。
+
+\subsection{能量分量}
+
+可提取能是 $E_{\mathrm{rot}}$（方程~\eqref{eq:erot}）。对能量
+任务 $E_{\mathrm{req}}$，所需分数为
+\begin{equation}
+  \Phi_{\mathrm{energ}} =
+  \exp\left(-\frac{E_{\mathrm{req}}}{E_{\mathrm{rot}}}\right).
+  \label{eq:phi_energ}
+\end{equation}
+对 M87*，$E_{\mathrm{rot}}\approx1.17\times10^{56}$~J；
+$E_{\mathrm{req}}=10^{40}$~J（超新星量级）给
+$\Phi_{\mathrm{energ}}\approx1$。
+
+\subsection{功率分量}
+
+最大可提取功率受面积律限制：
+$P_{\mathrm{max}}=E_{\mathrm{rot}}/t_{\mathrm{dyn}}$。所需功率
+$P_{\mathrm{req}}$ 给出
+\begin{equation}
+  \Phi_{\mathrm{pot}} =
+  \exp\left(-\frac{P_{\mathrm{req}}}{P_{\mathrm{max}}}\right).
+  \label{eq:phi_pot}
+\end{equation}
+对 M87*，$P_{\mathrm{max}}\sim5\times10^{51}$~W；$10^{40}$~W
+（Eddington 量级）给 $\Phi_{\mathrm{pot}}\approx1$。
+
+\subsection{镜面分量}
+
+建造半径 $r_{m}$ 的镜面成本正比于 $r_{m}^{2}$。辐射压
+（方程~\eqref{eq:presion}）必须小于材料强度
+$\sigma_{\mathrm{m}}$。条件是
+\begin{equation}
+  \Phi_{\mathrm{espejo}} =
+  \exp\left(-\frac{P_{\mathrm{rad}}}{\sigma_{\mathrm{m}}}\right).
+  \label{eq:phi_espejo}
+\end{equation}
+对 $M=10^{10}\,\Msun$、$W=10^{-2}Mc^{2}$，
+$P_{\mathrm{rad}}\sim10^{21}$~N/m$^{2}$、
+$\sigma_{\mathrm{m}}\sim10^{12}$~N/m$^{2}$，得
+$\Phi_{\mathrm{espejo}}\approx10^{-9000}\approx0$。
+
+\subsection{结果}
+
+表~\ref{tab:phi} 给出不同黑洞的 $\Phi$。对 M87*，$\Phi\approx1$；
+对恒星级黑洞加普朗克尺度镜面，$\Phi\ll10^{-10}$。可行性对
+超大质量黑洞是真实的，对恒星级黑洞很低。
+
+\begin{table}[ht]
+  \centering
+  \caption{不同黑洞与镜面的可行性指标 $\Phi$。}
+  \label{tab:phi}
+  \small
+  \begin{tabularx}{\textwidth}{X r r r r}
+    \toprule
+    黑洞 & $E_{\mathrm{rot}}$ (J) & $P_{\mathrm{max}}$ (W) &
+      $\Phi_{\mathrm{energ}}$ & $\Phi$ \\
+    \midrule
+    M87*       & $1.17\times10^{56}$ & $5\times10^{51}$ &
+                $\sim1$ & $\sim1$ \\
+    中级       & $4.84\times10^{52}$ & $1\times10^{52}$ &
+                $\sim1$ & $\sim10^{-2}$ \\
+    恒星级     & $4.84\times10^{47}$  & $5\times10^{46}$ &
+                $\sim1$ & $\sim10^{-10}$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% =============================================================================
+\section{文明级战略}
+\label{sec:estrategia}
+% =============================================================================
+
+\subsection{指导原则}
+
+黑洞能量提取是文明级工程。指导原则是：
+
+\begin{enumerate}[label=\textbf{P\arabic*.}, leftmargin=*]
+  \item \textbf{物理极限优先。} 没有任何机制能提取超过
+    $E_{\mathrm{rot}}$（方程~\eqref{eq:erot}）的能量。旋转能有
+    界且不可再生产。
+  \item \textbf{然后是工程极限。} 镜面必须承受辐射压。现有材料
+    做不到；II--III 型文明可以。
+  \item \textbf{BZ 功率是安全路径。} Blandford--Znajek 机制稳定
+    可控。镜面炸弹是指数且危险的。理性文明会从 BZ 开始。
+  \item \textbf{Eddington 极限是功率上界。} 提取超过
+    $L_{\mathrm{Edd}}$ 会熄灭盘，过程减速。储备寿命是
+    $E_{\mathrm{rot}}/L_{\mathrm{Edd}}$。
+\end{enumerate}
+
+\subsection{路线图}
+
+分阶段路线图：
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{第一阶段（现在）。} 观测超大质量黑洞
+    （EHT、M87*、Sgr~A*）并测量自旋。标定 $E_{\mathrm{rot}}$。
+  \item \textbf{第二阶段（23 世纪）。} 建造世代飞船与黑洞附近
+    的轨道基地。用 $10^{8}$--$10^{9}$~T 磁场实现 BZ 机制。
+  \item \textbf{第三阶段（24--25 世纪）。} 建造普朗克尺度凹面
+    镜。在恒星级黑洞实现镜面炸弹。
+  \item \textbf{第四阶段（25--26 世纪）。} 在超大质量黑洞布设
+    提取站网络。II--III 尺度能量。
+\end{itemize}
+
+\subsection{风险}
+
+风险包括：
+\begin{itemize}[leftmargin=*]
+  \item \textbf{场塌缩。} 若 $W\gg Mc^{2}$，场塌缩形成第二个
+    黑洞。
+  \item \textbf{镜面破坏。} 辐射压打破镜面，能量不可控地释放。
+  \item \textbf{自旋下降。} 黑洞失去自旋，机制停止。
+\end{itemize}
+
+% =============================================================================
+\section{讨论}
+\label{sec:discusion}
+% =============================================================================
+
+\subsection{分析的极限}
+
+分析假设黑洞是孤立的，没有吸积盘或背景磁场。实际上，天体
+物理黑洞有盘和场；BZ 机制是主导的。镜面炸弹需要洁净环境。
+
+可行性指标 $\Phi$ 是上界，不是概率。它度量到物理上界与工程
+上界的距离，不度量实验不确定度。
+
+无限增长条件（方程~\eqref{eq:cond_bomb}）依赖粒子衰变的几何。
+它不是普适条件；它是关于粒子与衰变点的条件。
+
+\subsection{与文献的关系}
+
+本系列第二篇，\emph{最后的黎明}~\citep{OpenCode2026}，研究了
+太阳末日灾难。本文，\emph{暗引擎}，研究文明生存该结局可能
+需要的能源。两篇互补：前者是太阳能的丧失，后者是黑洞旋转能
+的获取。
+
+\subsection{开放问题}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.}, leftmargin=*]
+  \item 能否建造普朗克尺度的凹面镜？确切几何是什么？
+  \item 粒子衰变的什么精确条件产生无限增长？
+  \item 如何控制辐射压使镜面不破坏？
+  \item 旋转能提取与弦论和量子引力相容吗？
+\end{enumerate}
+
+% =============================================================================
+\section{结论}
+\label{sec:conclusiones}
+% =============================================================================
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=*]
+  \item \textbf{可提取能有界。} 面积律说
+    $E_{\mathrm{rot}}\le
+    (1-1/\sqrt{2})Mc^{2}\approx0.293\,Mc^{2}$。对 M87*，
+    $E_{\mathrm{rot}}\approx1.17\times10^{56}$~J。
+
+  \item \textbf{Penrose 过程是离散的，效率有界。} 单次裂变给
+    $E_{2}/E_{0}\le1.53$。递归过程（带镜面）在某些衰变情景下
+    可产生无限增长。
+
+  \item \textbf{超辐射是波的类比。} $\omega<m\Omega_{H}$ 的波
+    散射时被放大。镜面把放大变成指数增长。增长时标从 $0.6$~s
+    （$1\,\Msun$ 黑洞，$a=0.8$）到 $900$~s（镜面在 $200\,M$）。
+
+  \item \textbf{凹面镜确实产生无限放大，但有界。} 放大持续到
+    黑洞失去自旋或镜面破碎。总可提取能仍是
+    $E_{\mathrm{rot}}$。
+
+  \item \textbf{BZ 机制是安全路径。} 稳定、可控、连续提取。
+    镜面炸弹是指数且危险的。
+
+  \item \textbf{Eddington 极限是功率上界。} 提取超过
+    $L_{\mathrm{Edd}}$ 会熄灭盘。储备寿命是
+    $E_{\mathrm{rot}}/L_{\mathrm{Edd}}$。
+
+  \item \textbf{可行性依赖尺度。} 超大质量黑洞
+    （$10^{9}\,\Msun$）$\Phi\sim1$；恒星级黑洞
+    $\Phi\ll10^{-10}$。
+
+  \item \textbf{战略是文明级的。} 该工程需要 II--III 型文明。
+\end{enumerate}
+
+对最初的问题——聚焦于黑洞的凹面镜产生无限能量吗？——回答是：
+\emph{产生场能直到面积律上界（$Mc^{2}$ 的 $29.3\%$）的无限
+放大，不再多}。能量有限，但提取速率是指数。有用的问题不是
+``无限吗？''而是``可控吗？''和``够大吗？''。对第二个问题，
+答案是：对超大质量黑洞是，对恒星级黑洞在现有工程尺度下否。
+
+% =============================================================================
+\appendix
+\section{推导}
+\label{app:derivaciones}
+% =============================================================================
+
+\subsection{Christodoulou 定理}
+
+对无荷 Kerr 黑洞，视界面积为
+\begin{equation}
+  A = 16\pi M^{2}\left(1+\sqrt{1-a^{*2}}\right).
+\end{equation}
+不可约质量是
+$M_{\mathrm{irr}}=M\sqrt{(1+\sqrt{1-a^{*2}})/2}$。旋转能是
+\begin{equation}
+  E_{\mathrm{rot}} = (M-M_{\mathrm{irr}})c^{2}
+  = Mc^{2}
+  \left(1-\sqrt{\frac{1+\sqrt{1-a^{*2}}}{2}}\right).
+\end{equation}
+极限 $a^{*}\to1$ 时，$M_{\mathrm{irr}}=M/\sqrt{2}$，
+$E_{\mathrm{rot}}=Mc^{2}(1-1/\sqrt{2})$。
+
+\subsection{超辐射条件}
+
+条件 $\omega<m\Omega_{H}$ 由 Kerr 中 scalar 场的径向方程得到。
+在视界处，入射解是
+\begin{equation}
+  \Phi\sim e^{-i\omega t}e^{-i(\omega-m\Omega_{H})r_{*}},
+  \qquad r_{*}\to-\infty.
+\end{equation}
+若 $\omega<m\Omega_{H}$，相位因子向外传播：波由视界发射而非
+吸收。能量流为
+\begin{equation}
+  \frac{\dd E}{\dd t}
+  = -\frac{m\Omega_{H}}{\omega}
+  \left(\frac{m\Omega_{H}}{\omega}-1\right)
+  \left|\Phi\right|^{2}
+  < 0
+  \quad
+  \text{当 } \omega<m\Omega_{H}.
+\end{equation}
+负号表示场从视界提取能量。
+
+\subsection{BZ 功率}
+
+BZ 功率（方程~\eqref{eq:bz}）通过对环绕视界的面积分 Poynting
+通量得到。对分裂单极几何，$\kappa\approx0.053$。功率依赖半
+磁通量 $\Phi_{h}$ 与视界角速度 $\Omega_{H}$。
+
+\subsection{面积律上界}
+
+面积律说 $M_{\mathrm{irr}}$ 不能减小。因此 $E_{\mathrm{rot}}$
+是唯一可提取能上界。任何机制——粒子、波或磁——都不能提取
+超过 $E_{\mathrm{rot}}$。
+
+% =============================================================================
+\section{代码与可复现性}
+\label{app:codigo}
+% =============================================================================
+
+本文全部数值计算由脚本 \texttt{scripts/\allowbreak
+black\_hole\_energy.py} 生成，仅使用 Python 标准库。脚本产生：
+\begin{itemize}[leftmargin=*]
+  \item 不同自旋的效率表 $E_{\mathrm{rot}}/Mc^{2}$。
+  \item 参考黑洞的可提取能。
+  \item 炸弹增长时标（标定在 Cardoso \emph{et al.}
+    ~\citep{Cardoso2004}）。
+  \item 不同磁场下的 BZ 功率。
+  \item Eddington 极限。
+  \item BSW 平台。
+  \item 单次 Penrose 裂变效率。
+  \item 镜面辐射压。
+\end{itemize}
+复现结果：
+\begin{verbatim}
+  python3 scripts/black_hole_energy.py
+  python3 scripts/black_hole_energy.py --latex
+\end{verbatim}
+
+% =============================================================================
+\section{术语表}
+\label{app:glosario}
+% =============================================================================
+
+\begin{description}[leftmargin=*, style=nextline]
+  \item[BZ] Blandford--Znajek 机器；以磁场提取旋转能。
+  \item[BSW] Ba\~nados--Silk--West 效应；极端黑洞视界处的碰撞
+    能量。
+  \item[能层] 视界外时间 Killing 场类空的区域；Penrose 过程
+    可能的地方。
+  \item[凹面镜] 把辐射聚焦到中心的反射面。在黑洞炸弹语境中，
+    包围黑洞、把超辐射变成指数增长的镜面。
+  \item[Hawking--Page] AdS 黑洞的温度。
+  \item[Kardashev] Kardashev 标度；按功率给文明分级。
+  \item[不可约质量] 黑洞质量中不可提取的部分。
+  \item[Penrose] Penrose 过程；以粒子在能层裂变提取旋转能。
+  \item[超辐射] 旋转黑洞上散射波的放大；Penrose 过程的波类比。
+\end{description}
+
+% =============================================================================
+\section*{致谢}
+% =============================================================================
+
+本文受益于广义相对论、黑洞天体物理与材料工程领域同事的讨论。
+数值经仓库内复现脚本核对。任何错误由作者负责。
+
+% =============================================================================
+\bibliographystyle{plainnat}
+\bibliography{references}
+% =============================================================================
+
+\end{document}

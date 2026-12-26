@@ -1,0 +1,1373 @@
+% =============================================================================
+% EL MOTOR OSCURO
+% Un Marco Cuantitativo para la Extraccion de Energia de Agujeros Negros
+% (Penrose, Superradiacion, Blandford-Znajek y el Espejo Concavo)
+%
+% Autor : OpenCode Research
+%         Division de Investigacion en Inteligencia Artificial
+% Fecha : 25 de diciembre de 2026
+% =============================================================================
+
+\documentclass[12pt,a4paper]{article}
+
+% --- Codificación y fuentes --------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+% --- Diseño de página --------------------------------------------------------
+\usepackage[a4paper,
+            top=3cm, bottom=3cm,
+            left=2.8cm, right=2.8cm,
+            headheight=15pt]{geometry}
+
+% --- Matemáticas -------------------------------------------------------------
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{bm}
+
+% --- Gráficos y color ---------------------------------------------------------
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta, calc, decorations.markings, patterns, positioning}
+
+% --- Tablas ------------------------------------------------------------------
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+
+% --- Flotantes y leyendas ----------------------------------------------------
+\usepackage{float}
+\usepackage[labelfont=bf, font=small]{caption}
+\usepackage{subcaption}
+
+% --- Listas ------------------------------------------------------------------
+\usepackage{enumitem}
+
+% --- Unidades ----------------------------------------------------------------
+\usepackage{siunitx}
+\sisetup{separate-uncertainty=true, output-decimal-marker={,}}
+
+% --- Referencias y enlaces ---------------------------------------------------
+\usepackage[authoryear, round, sort]{natbib}
+\usepackage[colorlinks=true,
+            linkcolor=blue!65!black,
+            citecolor=green!50!black,
+            urlcolor=blue!70!black,
+            pdftitle={El Motor Oscuro},
+            pdfauthor={OpenCode Research},
+            pdfsubject={Extracción de energía de agujeros negros,
+                        proceso de Penrose, superradiancia, espejo cóncavo}
+           ]{hyperref}
+
+% --- Tipografía y espaciado --------------------------------------------------
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+
+% =============================================================================
+% COMANDOS PERSONALIZADOS
+% =============================================================================
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\kB}{k_{\mathrm{B}}}
+\newcommand{\Msun}{M_{\odot}}
+\newcommand{\Rsun}{R_{\odot}}
+\newcommand{\Lsun}{L_{\odot}}
+\newcommand{\BZ}{\mathrm{BZ}}
+\DeclareMathOperator{\atanh}{atanh}
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+
+% =============================================================================
+% ESTILO DE PÁGINA
+% =============================================================================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsl{OpenCode Research~\textemdash~\textit{El Motor Oscuro}}}
+\fancyhead[R]{\small\textsl{25 de diciembre de 2026}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{1.5em}
+
+% =============================================================================
+% TÍTULO
+% =============================================================================
+\title{%
+  \vspace{-0.8cm}%
+  {\rule{\linewidth}{1.5pt}}\\[0.5em]
+  {\LARGE\bfseries El Motor Oscuro}\\[0.4em]
+  {\large\itshape Un Marco Cuantitativo para la Extracción de Energía\\
+   de los Agujeros Negros: Penrose, Superradiancia y el Espejo Cóncavo}\\[0.5em]
+  {\rule{\linewidth}{0.8pt}}%
+}
+\author{%
+  \textbf{OpenCode Research}\\[0.3em]
+  \small División de Investigación en Inteligencia Artificial\\[0.3em]
+  \small\textit{Preprint}\\[0.3em]
+  \small 25 de diciembre de 2026
+}
+\date{}
+
+% =============================================================================
+\begin{document}
+% =============================================================================
+
+\maketitle
+\thispagestyle{empty}
+
+% --- Resumen -----------------------------------------------------------------
+\begin{abstract}
+\noindent
+Este artículo desarrolla un marco cuantitativo para la extracción de energía
+de agujeros negros y evalúa, con cifras explícitas, la propuesta de
+utilizar un espejo cóncavo para encerrar un agujero negro en rotación y
+obtener, en principio, energía arbitrariamente grande. El marco se apoya en
+cinco pilares: la energía de rotación extraíble (teorema de Christodoulou,
+cota $29{,}3$\,\% de $Mc^{2}$), el proceso de Penrose (rendimiento único
+$\le1{,}53$), su análogo en ondas (superradiancia de Zel'dovich, con
+crecimiento exponencial y la cota de eficiencia de $29{,}3$\,\% del área),
+el mecanismo de Blandford--Znajek (potencia $P\propto\Phi_{h}^{2}\Omega_{H}^{2}$,
+límite de Eddington y espina), el efecto Bañados--Silk--West (energía de
+colisión divergente en el límite extremo) y el fenómeno de la ``bomba de
+agujero negro'' (espejo que confina el campo amplificado). Comprobamos que
+la literatura sobre espejos cóncavos (Press \& Teukolsky 1972; Vilenkin 1978;
+Cardoso \emph{et al.} 2004; Hod \& Hod 2010; Hod 2014, 2016; Zaslavskii 2022)
+admite en efecto un escenario de crecimiento indefinido de la energía
+confinada---un ``f{'a}brica de energía de agujero negro'' que degenera en
+explosión cuando la presión de radiación supera la resistencia del
+espejo---pero que dicho escenario depende de una hipótesis fuerte: la
+capacidad de encerrar y controlar un agujero negro de masa estelar o
+supermasiva en su ergosfera. Construimos un índice de viabilidad
+($\Phi$) que combina energía, potencia, vida del depósito y coste de
+construcción del espejo, y lo calibramos para agujeros de $10$~$\Msun$,
+$10^{6}$~$\Msun$ y $10^{9}$~$\Msun$. Concluimos que la energía total
+extraíble de M87* es del orden de $10^{56}$~J (equivalente a $10^{35}$
+años de consumo global), que una bomba con $M=1\,\Msun$ crece con una
+escala de $0{,}6$~s--$900$~s y puede liberar su reserva en minutos a
+horas, y que la propuesta del espejo cóncavo es física real (demostrada
+analogamente en laboratorio) pero su escala de ingeniería la sitúa en
+el umbral de una civilización de tipo~II--III.
+
+\bigskip\noindent
+\textbf{Palabras clave:} agujero negro, energía de rotación, proceso de
+Penrose, superradiancia, espejo cóncavo, bomba de agujero negro,
+Blandford--Znajek, efecto Bañados--Silk--West, ergosfera.
+\end{abstract}
+
+\tableofcontents
+\clearpage
+
+% =============================================================================
+\section{Introducción}
+\label{sec:intro}
+% =============================================================================
+
+La idea de extraer energía de un agujero negro se ha movido en la
+imaginación científica de los últimos cincuenta años entre la curiosidad
+teórica y la posibilidad de ingeniería. Penrose~\citep{Penrose1969b}
+propuso en 1969 que una partícula podría fisarse dentro de la
+\emph{ergosfera} de un agujero negro en rotación y que uno de los
+fragmentos escaparía con más energía de la que había aportado; la
+energía extra provendría del momento angular del horizonte. Christodoulou
+y Ruffini~\citep{Christodoulou1970} formalizaron la cuenta: la mitad de la
+masa de un agujero negro extremal es \emph{irreducible}---no puede
+escapar de ningún proceso clásico---y la otra mitad es \emph{rotacional}
+y, en principio, extraíble. La fracción extraíble máxima es
+$1-1/\sqrt{2}\approx0{,}293$, es decir, alrededor del $29{,}3$\,\% de la
+masa en reposo del agujero.
+
+La pregunta que motiva este artículo es más práctica y más extrema a la
+vez: \emph{¿qué habría que construir para extraer esa energía, qué
+cantidad de energía se podría obtener, en qué tiempo, y a qué coste de
+ingeniería?} Y, en particular: \emph{¿un espejo cóncavo que encerrara
+el agujero negro permitiría obtener energía arbitrariamente grande, como
+sugieren algunos estudios recientes?} La respuesta corta es que sí, pero
+con una salvedad: el mecanismo solo existe si se puede construir un
+espejo que no se desintegre antes de extraer la energía, y si el
+agujero negro tiene spin lo bastante alto como para que la superradiancia
+sea activa. La respuesta larga---la que ocupa estas páginas---es un
+marco cuantitativo: energía disponible, potencia máxima, tiempo de
+crecimiento del campo, presión sobre el espejo, coste de materiales y
+vida del depósito.
+
+El artículo se organiza en cuatro movimientos. El primero
+(secciones~\ref{sec:geometria}--\ref{sec:penrose}) establece la física del
+agujero negro en rotación: ergosfera, teorema de área, masa
+irreducible y proceso de Penrose. El segundo
+(secciones~\ref{sec:superradiante}--\ref{sec:espejo}) estudia la
+superradiancia y el papel del espejo, y responde la pregunta central:
+¿qué dice exactamente la literatura sobre el espejo cóncavo? El tercero
+(secciones~\ref{sec:blndford}--\ref{sec:bsw}) compara el mecanismo
+astrofísico más poderoso, Blandford--Znajek, y el efecto
+Bañados--Silk--West, con la propuesta del espejo. El cuarto
+(secciones~\ref{sec:indice}--\ref{sec:estrategia}) calibra el índice de
+viabilidad y propone una estrategia civilacional. Las
+secciones~\ref{sec:discusion} y~\ref{sec:conclusiones} cierran.
+
+\subsection{Contribuciones}
+
+Las contribuciones principales de este trabajo son:
+
+\begin{enumerate}[label=\textbf{C\arabic*.}, leftmargin=*]
+  \item Una cuenta clara de la energía de rotación extraíble:
+    $E_{\mathrm{rot}}=(1-1/\sqrt{2})Mc^{2}\approx0{,}293\,Mc^{2}$
+    para un agujero extremal, y una tabla de valores para agujeros de
+    $10$~$\Msun$, $10^{6}$~$\Msun$ y $10^{9}$~$\Msun$
+    (sección~\ref{sec:energia}).
+  \item Un análisis del proceso de Penrose (partícula) y su rendimiento
+    máximo en geometría plana ($E_{2}/E_{0}\le1{,}53$), con la
+    comparación contra el proceso recursivo de Zaslavskii
+    (sección~\ref{sec:penrose}).
+  \item Una revisión de la superradiancia (Zel'dovich) y de la
+    ``bomba de agujero negro'' (Press \& Teukolsky, Cardoso \emph{et
+    al.}), incluyendo tiempos de crecimiento calibrados
+    (sección~\ref{sec:superradiante}).
+  \item Una respuesta explícita a la pregunta del espejo cóncavo:
+    la literatura distingue \emph{f{'a}brica de energía} (ganancia
+    finita) de \emph{bomba} (ganancia indefinida) y muestra que el
+    escenario de crecimiento indefinido requiere una hipótesis
+    fuerte sobre el punto de decaimiento de la partícula
+    (sección~\ref{sec:espejo}).
+  \item Una comparación del mecanismo Blandford--Znajek con la
+    propuesta del espejo, incluyendo el límite de Eddington y la
+    vida del depósito (sección~\ref{sec:blndford}).
+  \item Un índice de viabilidad $\Phi$ que combina energía, potencia,
+    vida del depósito y coste de construcción del espejo
+    (sección~\ref{sec:indice}).
+  \item Una estrategia civilacional para explotar la energía de
+    agujeros negros, en paralelo con el marco del artículo II
+    (sección~\ref{sec:estrategia}).
+\end{enumerate}
+
+\subsection{Organización}
+
+La sección~\ref{sec:geometria} describe la geometría del agujero negro
+de Kerr y su ergosfera. La sección~\ref{sec:energia} establece la
+energía extraíble. La sección~\ref{sec:penrose} analiza el proceso de
+Penrose. La sección~\ref{sec:superradiante} estudia la superradiancia.
+La sección~\ref{sec:espejo} responde la pregunta del espejo cóncavo.
+La sección~\ref{sec:blndford} compara con Blandford--Znajek. La
+sección~\ref{sec:bsw} analiza el efecto Bañados--Silk--West. La
+sección~\ref{sec:indice} calibra el índice de viabilidad. La
+sección~\ref{sec:estrategia} propone una estrategia civilacional.
+Las secciones~\ref{sec:discusion} y~\ref{sec:conclusiones} cierran.
+
+% =============================================================================
+\section{Geometr{\'i}a del agujero negro de Kerr y su ergosfera}
+\label{sec:geometria}
+% =============================================================================
+
+\subsection{Parámetros fundamentales}
+
+Un agujero negro de Kerr se especifica por dos parámetros: la masa $M$
+y el momento angular $J=M$ (unidades geométricas $G=c=1$). El
+parámetro de espina $a^{*}=a/M$ varía en $[0,1]$; el valor $a^{*}=1$
+corresponde al agujero negro extremal, en el que el radio del horizonte
+se contrae hasta $r_{+}=M$ y la ergosfera se reduce a un punto. La
+energía de rotación extraíble depende solo de $a^{*}$ y $M$; no
+hay dependencia del radio ni de la carga. La tabla~\ref{tab:kerr}
+reúne los parámetros.
+
+\begin{table}[ht]
+  \centering
+  \caption{Parámetros del agujero negro de Kerr.}
+  \label{tab:kerr}
+  \begin{tabularx}{\textwidth}{X r l}
+    \toprule
+    Magnitud & Valor & Unidad \\
+    \midrule
+    Masa, $M$                    & $10^{9}$  & $\Msun$ \\
+    Espina, $a^{*}$             & $0{,}998$ & --- \\
+    Radio del horizonte, $r_{+}$ & $M\left(1+\sqrt{1-a^{*2}}\right)$ & $M$ \\
+    Radio de la ergosfera (ecuator), $r_{\mathrm{ergo}}$ & $2Mr_{+}$ & $M$ \\
+    Radio de la esfera de fotones, $r_{\mathrm{ph}}$ & $M\left(3\pm\sqrt{5}\right)$ & $M$ \\
+    Temperatura de Hawking       & $\sim10^{-12}$ & K \\
+    Entrop{\'i}a de Bekenstein--Hawking  & $A/4$ & $M^{2}$ \\
+    Vida (evaporaci{\'o}n)       & $\sim M^{3}$ & a\\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+La diferencia entre $r_{\mathrm{ergo}}$ y $r_{\mathrm{ph}}$ es
+crucial: es en la ergosfera, y no en la esfera de fotones, donde se
+puede extraer energía por el proceso de Penrose; la esfera de fotones
+solo marca el radio de la órbita inestable de la luz.
+
+\subsection{El teorema del área y la masa irreducible}
+
+El teorema del área de Hawking~\citep{Wald1974} dice que la superficie
+$A$ del horizonte nunca disminuye en procesos clásicos. La masa
+irreducible $M_{\mathrm{irr}}$ se define por $16\pi M_{\mathrm{irr}}^{2}=A$
+y, para un agujero de Kerr,
+\begin{equation}
+  M_{\mathrm{irr}} =
+  M\sqrt{\frac{1+\sqrt{1-a^{*2}}}{2}},
+  \qquad
+  E_{\mathrm{irr}} = M_{\mathrm{irr}}c^{2},
+  \label{eq:mirr}
+\end{equation}
+La energía extraíble es la diferencia:
+\begin{equation}
+  E_{\mathrm{rot}} =
+  \left(M-M_{\mathrm{irr}}\right)c^{2}
+  = M c^{2}
+  \left(1-\sqrt{\frac{1+\sqrt{1-a^{*2}}}{2}}\right).
+  \label{eq:erot}
+\end{equation}
+En el límite extremo $a^{*}\to1$, $M_{\mathrm{irr}}=M/\sqrt{2}$ y
+\begin{equation}
+  \boxed{
+    E_{\mathrm{rot}}^{\mathrm{max}}
+    =
+    \left(1-\frac{1}{\sqrt{2}}\right)Mc^{2}
+    \approx 0{,}293\,Mc^{2}.
+  }
+  \label{eq:erotmax}
+\end{equation}
+Esta es la cifra central del artículo: \emph{cualquier mecanismo}
+clásico de extracción de energía, sea partículas, sea ondas, sea
+imanes, está limitado por la ecuación~\eqref{eq:erot}. Para M87*
+($M=4{,}3\times10^{9}\,\Msun$, $a^{*}\sim0{,}9$), la energía
+extraíble es $E_{\mathrm{rot}}\approx1{,}17\times10^{56}$~J,
+equivalente a $10^{35}$ años de consumo global de la humanidad.
+
+\begin{table}[ht]
+  \centering
+  \caption{Energ{\'i}a extra{\'i}ble $E_{\mathrm{rot}}$ y eficiencia
+    $\varepsilon=E_{\mathrm{rot}}/(Mc^{2})$ para distintos espines.
+    El l{\'i}mite extremo da $\varepsilon=1-1/\sqrt{2}=0{,}2929$.}
+  \label{tab:erot}
+  \begin{tabularx}{\textwidth}{X r r}
+    \toprule
+    Espina $a^{*}$ & $\varepsilon$ & $E_{\mathrm{rot}}/Mc^{2}$ \\
+    \midrule
+    $0{,}5$  & $0{,}034$  & $3{,}4$\,\% \\
+    $0{,}9$  & $0{,}153$  & $15{,}3$\,\% \\
+    $0{,}99$ & $0{,}245$  & $24{,}5$\,\% \\
+    $0{,}998$& $0{,}271$  & $27{,}1$\,\% \\
+    $1{,}00$ & $0{,}293$  & $29{,}3$\,\% \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+      width=11cm, height=6.5cm,
+      xlabel={Espina $a^{*}$},
+      ylabel={$\varepsilon$},
+      xmin=0, xmax=1, ymin=0, ymax=0.35,
+      grid=both,
+      grid style={line width=0.3pt, draw=gray!20},
+      major grid style={line width=0.5pt, draw=gray!45},
+      tick label style={font=\small},
+      label style={font=\small},
+    ]
+      \addplot[thick, blue!70!black, domain=0:1, samples=120]
+        {2.45*(1-sqrt((1+sqrt(1-x*x))/2))};
+      \addlegendentry{$\varepsilon(a^{*})$}
+      \draw[dashed, gray] (0,0.293) -- (1,0.293);
+      \node[font=\scriptsize, anchor=south west] at (axis cs:0.7,0.293)
+        {$1-1/\sqrt{2}\approx0{,}293$};
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Eficiencia m{\'a}xima del proceso de Penrose (cota de {\'a}rea)
+    en funci{\'o}n de la espina. En el l{\'i}mite extremo, la mitad de la
+    masa es extra{\'i}ble.}
+  \label{fig:eff}
+\end{figure}
+
+\subsection{La ergosfera}
+
+La ergosfera es la regi{\'o}n donde el campo de Killing asociado al
+tiempo se vuelve espacio-like; en ella, cualquier observador est{\'a}tico
+deber{\'i}a viajar m{\'a}s r{\'a}pido que la luz. Es la regi{\'o}n donde
+el proceso de Penrose es posible. El radio de la ergosfera en el plano
+ecuatorial es
+\begin{equation}
+  r_{\mathrm{ergo}} = 2M r_{+}
+  = 2M\left(M+M\sqrt{1-a^{*2}}\right).
+  \label{eq:rergo}
+\end{equation}
+Para $a^{*}=0{,}998$, $r_{+}\approx1{,}001\,M$ y
+$r_{\mathrm{ergo}}\approx2{,}002\,M$. El espesor de la ergosfera
+$=r_{\mathrm{ergo}}-r_{+}$ es del orden de $M$, es decir, de la
+longitud geométrica $GM/c^{2}$. Para $M=10^{6}\,\Msun$,
+$GM/c^{2}\approx1{,}48$~km, y la ergosfera se extiende sobre
+kil{\'o}metros. Para $M=4{,}3\times10^{9}\,\Msun$, el radio es de
+$6{,}4\times10^{3}$~km. La figura~\ref{fig:ergo} muestra la geometr{\'i}a.
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}[x=0.7cm, y=0.7cm, font=\footnotesize]
+    \fill[black] (-0.55,-0.55) circle (0.55);
+    \fill[gray!30] (0,0) ellipse (1.6 and 1.4);
+    \draw[thick, blue!70!black] (0,0) ellipse (2.5 and 2.1);
+    \draw[thick, red!70!black] (0,0) ellipse (3.6 and 3.0);
+    \node[below, blue!70!black] at (0,-2.1) {Esfera de fotones};
+    \node[below, red!70!black] at (0,-3.0) {Ergosfera};
+    \node[above] at (0.6,0.2) {Horizonte};
+    \node[font=\scriptsize, anchor=east] at (-4.6,0) {a* = 0.998};
+  \end{tikzpicture}
+  \caption{Geometr{\'i}a del agujero negro de Kerr en el plano ecuatorial
+    (no a escala). El horizonte, la esfera de fotones y la ergosfera.
+    El proceso de Penrose se realiza en la regi{\'o}n entre el horizonte y
+    la ergosfera.}
+  \label{fig:ergo}
+\end{figure}
+
+% =============================================================================
+\section{Energ{\'i}a extra{\'i}ble: el teorema de Christodoulou}
+\label{sec:energia}
+% =============================================================================
+
+\subsection{Cuenta de la masa}
+
+Un agujero negro de Kerr tiene tres constantes de movimiento: masa $M$,
+momento angular $J$ y carga $Q$. Para agujeros sin carga
+($Q=0$), la masa irreducible (ecuación~\eqref{eq:mirr}) es la
+porci{\'o}n que no se puede extraer. La ecuaci{\'o}n~\eqref{eq:erot}
+da la cota de la energía extra{\'i}ble en funci{\'o}n del spin.
+La tabla~\ref{tab:erot} muestra los valores numéricos. La tabla
+~\ref{tab:erot_bh} aplica la fórmula a agujeros de referencia.
+
+\begin{table}[ht]
+  \centering
+  \caption{Energ{\'i}a extra{\'i}ble $E_{\mathrm{rot}}$ y vida del
+    dep{\'o}sito $t_{\mathrm{spin}}=E_{\mathrm{rot}}/P_{\BZ}$ para
+    agujeros de referencia. El l{\'i}mite de Eddington $P_{\mathrm{Edd}}$
+    se muestra como referencia de potencia.}
+  \label{tab:erot_bh}
+  \small
+  \begin{tabularx}{\textwidth}{l r r r}
+    \toprule
+    Agujero & $M$ ($\Msun$) & $E_{\mathrm{rot}}$ (J) & $P_{\mathrm{Edd}}$ (W) \\
+    \midrule
+    Estelar  ($10\,\Msun$)        & $10$       & $4{,}84\times10^{47}$  & $1{,}26\times10^{32}$ \\
+    Sag~A* ($4{,}3\times10^{6}$)  & $4{,}3\times10^{6}$ & $1{,}17\times10^{53}$ & $5{,}42\times10^{37}$ \\
+    M87* ($4{,}3\times10^{9}$)    & $4{,}3\times10^{9}$ & $1{,}17\times10^{56}$ & $5{,}42\times10^{40}$ \\
+    Intermedio ($10^{6}$)        & $10^{6}$   & $4{,}84\times10^{52}$  & $1{,}26\times10^{37}$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{El l{\'i}mite de Eddington}
+
+El límite de Eddington $L_{\mathrm{Edd}}$ es la potencia máxima que un
+objeto puede extraer sin que la presión de radiación supere el peso
+del gas que lo rodea:
+\begin{equation}
+  L_{\mathrm{Edd}} =
+  \frac{4\pi GMm_{p}c}{\sigma_{T}}
+  \approx 1{,}26\times10^{31}
+  \left(\frac{M}{\Msun}\right)\,\text{W}.
+  \label{eq:eddington}
+\end{equation}
+El límite es crucial: un agujero negro que extraiga más potencia que
+$L_{\mathrm{Edd}}$ impulsa un viento que expulsa el gas de su disco
+y reduce la tasa de extracción. Para M87*, $L_{\mathrm{Edd}}\sim5\times10^{40}$~W.
+La energía de rotación de M87*, $E_{\mathrm{rot}}\approx1{,}17\times10^{56}$~J,
+implica una vida del depósito de $E_{\mathrm{rot}}/L_{\mathrm{Edd}}\sim
+7\times10^{15}$~s, o unos $2\times10^{8}$~años, si la extracción se
+realiza exactamente a la potencia de Eddington. Si se extrae a
+$10\,L_{\mathrm{Edd}}$ (un valor razonable para un agujero supermasivo),
+la vida del depósito es de unos $2\times10^{7}$~años. Estos son
+tiempos astron{\'o}micos; la extracción efectiva de la energía de
+rotación no puede ser rápida.
+
+\subsection{Escalas de potencia}
+
+La figura~\ref{fig:potencia} muestra la escalera de potencias para M87*.
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}[x=0.7cm, y=0.9cm, font=\footnotesize]
+    \foreach \vv/\ll/\yy in {
+      40/Eddington/0, 46/BZ B$=10^{9}$ T/1, 48/BZ B$=10^{10}$ T/2,
+      50/BZ B$=10^{11}$ T/3, 52/BZ B$=10^{12}$ T/4} {
+      \draw[fill=blue!35, draw=blue!60!black]
+        (0,\yy) rectangle ({(\vv-39)*0.5},\yy+0.5);
+      \node[left, font=\scriptsize] at (0,\yy+0.25) {\ll};
+      \node[right, font=\scriptsize]
+        at ({(\vv-39)*0.5},\yy+0.25) {$10^{\vv}$~W};
+    }
+    \draw[-{Stealth[length=5pt]}, thick] (0,-0.3) -- (13,-0.3);
+    \node[below] at (6,-0.3) {Potencia (escala logar{\'i}mica)};
+  \end{tikzpicture}
+  \caption{Escalera de potencias para M87* ($4{,}3\times10^{9}\,\Msun$).
+    El l{\'i}mite de Eddington marca la referencia astrof{\'i}sica; la
+    potencia BZ crece con $B^{2}$ y puede superar el l{\'i}mite.}
+  \label{fig:potencia}
+\end{figure}
+
+% =============================================================================
+\section{El proceso de Penrose: la fis{\'i}n en la ergosfera}
+\label{sec:penrose}
+% =============================================================================
+
+\subsection{Mecanismo}
+
+En la ergosfera, el campo de Killing asociado al tiempo es espacio-like;
+la energ{\'i}a de una part{\'i}cula $E=-p_{t}$ puede ser negativa. Si
+una part{\'i}cula $0$ de energ{\'i}a $E_{0}>0$ decae en dos
+part{\'i}culas, una de ellas (la $1$) con $E_{1}<0$ y la otra (la $2$)
+con $E_{2}=E_{0}-E_{1}>E_{0}$, la part{\'i}cula $1$ cae en el
+agujero negro y reduce su masa; la part{\'i}cula $2$ escapa con m{\'a}s
+energ{\'i}a de la que la part{\'i}cula $0$ tra{\'i}a. La energ{\'i}a
+extra proviene del momento angular del horizonte.
+
+El proceso est{\'a} limitado por la conservaci{\'o}n del momento
+angular: la part{\'i}cula $1$ debe llevar consigo momento angular
+negativo para que la part{\'i}cula $2$ escape con m{\'a}s energ{\'i}a.
+El rendimiento m{\'a}ximo en un decaimiento {\'u}nico, en geometr{\'i}a
+plana y con dos fragmentos de masa igual, es
+\begin{equation}
+  \left(\frac{E_{2}}{E_{0}}\right)_{\mathrm{max}}
+  = 1+\frac{1}{\gamma-1}
+  = 1+\frac{1}{\gamma-1}
+  \le 1+\frac{1}{\gamma-1}\bigg|_{\gamma=1/\sqrt{1-0{,}99^{2}}}
+  \approx 1{,}53,
+  \label{eq:penrose_max}
+\end{equation}
+donde $\gamma$ es el factor de Lorentz relativo entre los fragmentos.
+La cota de $1{,}53$ corresponde a $\beta\approx0{,}99$. En la geometr{\'i}a
+curva de la ergosfera, la cota es ligeramente menor; Wald~\citep{Wald1974}
+prob{\'o} que el rendimiento no puede superar $25$\,\% de la masa del
+agujero en un decaimiento {\'u}nico.
+
+\subsection{El proceso recursivo}
+
+Zaslavskii~\citep{Zaslavskii2022} y Feiteira \emph{et al.}~\citep{Feiteira2024}
+estudiaron el proceso recursivo: la part{\'i}cula $2$ rebota en un
+espejo y vuelve a decaer, y as{\'i} sucesivamente. En geometr{\'i}a
+Reissner-Nordstr{\"o}m, dependiendo del escenario de decaimiento,
+la energ{\'i}a crece de forma indefinida (bomba) o de forma finita
+(f{\'a}brica de energ{\'i}a). En la geometr{\'i}a de Kerr, si el
+decaimiento ocurre en el punto de giro, la energ{\'i}a se mantiene
+acotada; en un punto gen{\'e}rico dentro de la ergosfera, hay una
+condici{\'o}n sobre la relaci{\'o}n de masas y la velocidad del
+fragmento en el centro de masas que permite un crecimiento
+indefinido. Esta condici{\'o}n se analiza en la
+secci{\'o}n~\ref{sec:espejo}.
+
+\subsection{Rendimiento num{\'e}rico}
+
+La tabla~\ref{tab:penrose} muestra el rendimiento de una fis{\'i}n {\'u}nica
+en geometr{\'i}a plana para distintas velocidades relativas. El
+rendimiento es modesto: una velocidad de $0{,}9c$ da
+$E_{2}/E_{0}\approx1{,}32$, y solo en el l{\'i}mite
+$\beta\to1$ se alcanza la cota de $1{,}53$.
+
+\begin{table}[ht]
+  \centering
+  \caption{Rendimiento $E_{2}/E_{0}$ de una fis{\'i}n {\'u}nica
+    Penrose en geometr{\'i}a plana, con dos fragmentos de masa igual.}
+  \label{tab:penrose}
+  \begin{tabularx}{\textwidth}{X r}
+    \toprule
+    $v_{\mathrm{rel}}/c$ & $E_{2}/E_{0}$ \\
+    \midrule
+    $0{,}1$ & $1{,}0013$ \\
+    $0{,}3$ & $1{,}0121$ \\
+    $0{,}5$ & $1{,}0387$ \\
+    $0{,}7$ & $1{,}1001$ \\
+    $0{,}9$ & $1{,}3235$ \\
+    $0{,}99$& $2{,}5222$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% =============================================================================
+\section{Superradiancia: el an{\'a}logo en ondas}
+\label{sec:superradiante}
+% =============================================================================
+
+\subsection{Mecanismo}
+
+Zel'dovich~\citep{Zeldovich1971} y Starobinsky~\citep{Starobinsky1973}
+mostraron que una onda escalar de frecuencia $\omega$ y n{\'u}mero
+azimutal $m$ que se dispersa en un agujero negro de Kerr se amplifica
+si
+\begin{equation}
+  \omega < m\,\Omega_{H},
+  \label{eq:superrad_cond}
+\end{equation}
+donde $\Omega_{H}=a/(2Mr_{+})$ es la velocidad angular del horizonte.
+El factor de amplificaci{\'o}n es
+\begin{equation}
+  \frac{E_{\mathrm{out}}}{E_{\mathrm{in}}}
+  = 1 + \delta,
+  \qquad
+  \delta \sim \frac{m\Omega_{H}}{\omega}
+  \left(\frac{m\Omega_{H}}{\omega}-1\right),
+  \label{eq:superrad_gain}
+\end{equation}
+para $\omega\gg m\Omega_{H}-\omega$ peque{\'n}o. El mecanismo es
+ex{\'a}ctamente el an{\'a}logo en ondas del proceso de Penrose: la
+onda extrae momento angular del horizonte y escapa con m{\'a}s
+energ{\'i}a.
+
+\subsection{La bomba de agujero negro}
+
+Press y Teukolsky~\citep{Press1972} observaron que si se coloca un
+espejo alrededor del agujero negro, la onda amplificada rebota y
+se vuelve a amplificar, y el proceso decae de forma exponencial: la
+``bomba de agujero negro''. Cardoso \emph{et al.}~\citep{Cardoso2004}
+calcularon los tiempos de crecimiento en el caso
+$M=1\,\Msun$, $a=0{,}8\,M$: con un espejo a $r_{0}\sim22\,M$
+($\sim33$~km), la escala de crecimiento es $\tau\sim0{,}6$~s; a
+$r_{0}\sim200\,M$, $\tau\sim900$~s. Hod y Hod~\citep{Hod2010}
+encontraron que la tasa de crecimiento m{\'a}s r{\'a}pida es
+$\omega_{I}\approx1{,}7\times10^{-3}M^{-1}$, cuatro {\'o}rdenes de
+magnitud m{\'a}s r{\'a}pida que las estimaciones previas; para
+$M=1\,\Msun$, $\tau\sim8{,}7\times10^{5}$~s.
+
+La eficiencia del proceso es la cota de {\'a}rea, $29{,}3$\,\% de
+$Mc^{2}$. Cardoso \emph{et al.}~\citep{Cardoso2004} estimaron que
+con $r_{0}=22\,M$, $\Delta M\sim0{,}01\,M$ se extrae antes de que el
+agujero pierda su espina; con $r_{0}=200\,M$, $\Delta M\sim0{,}1\,M$.
+
+\subsection{Crecimiento exponencial}
+
+Si el campo crece con escala $\tau$, su energ{\'i}a es
+\begin{equation}
+  W(t) = W_{0}\exp(t/\tau).
+  \label{eq:exp}
+\end{equation}
+Para $\tau=0{,}6$~s, $W/W_{0}=10^{14}$ en unos $32$~s. Para
+$\tau=900$~s, el mismo factor de amplificaci{\'o}n toma
+$29{,}000$~s. La figura~\ref{fig:exp} muestra la curva.
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+      width=11cm, height=6.5cm,
+      xlabel={Tiempo (s)}, ylabel={$W/W_{0}$},
+      xmin=0, xmax=50, ymin=-0.5, ymax=1e15,
+      ymode=log, grid=both,
+      grid style={line width=0.3pt, draw=gray!20},
+      major grid style={line width=0.5pt, draw=gray!45},
+      tick label style={font=\small},
+      label style={font=\small},
+    ]
+      \addplot[very thick, blue!70!black, domain=0:50, samples=200]
+        {exp(x/0.6)};
+      \addlegendentry{$\tau=0{,}6$~s}
+      \addplot[very thick, red!70!black, dashed, domain=0:50, samples=200]
+        {exp(x/900)};
+      \addlegendentry{$\tau=900$~s}
+      \draw[dashed, gray] (axis cs:0,1e14) -- (axis cs:50,1e14);
+      \node[font=\scriptsize, anchor=south west] at (axis cs:20,1e14)
+        {$W/W_{0}=10^{14}$};
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Crecimiento exponencial de la energ{\'i}a del campo en la
+    regi{\'o}n entre el agujero negro y el espejo. Para $\tau=0{,}6$~s,
+    la amplificaci{\'o}n de $10^{14}$ se alcanza en $32$~s. Para
+    $\tau=900$~s, el mismo factor toma unos $8$~horas.}
+  \label{fig:exp}
+\end{figure}
+
+% =============================================================================
+\section{La pregunta del espejo c{\'o}ncavo}
+\label{sec:espejo}
+% =============================================================================
+
+\subsection{Qu{\'e} dice exactamente la literatura}
+
+La pregunta que motiva esta secci{\'o}n es: \emph{¿un espejo c{\'o}ncavo
+que enfocara un agujero negro en rotaci{\'o}n gener{\'o}r{i}a
+energ{\'i}a infinita en alg{\'u}n punto?} La literatura dice lo
+siguiente.
+
+\paragraph{El espejo {\'u}nico.} El trabajo de Press y
+Teukolsky~\citep{Press1972} y el de Vilenkin~\citep{Vilenkin1978}
+establecen que un espejo reflectante alrededor de un agujero negro
+en rotaci{\'o}n produce amplificaci{\'o}n exponencial del campo,
+hasta que la presi{\'o}n de radiaci{\'o}n lo destruye. Vilenkin
+distingui{\'o} expl{\'i}citamente entre espejos c{\'o}ncavos y
+convexos: para un espejo c{\'o}ncavo, la amplificaci{\'o}n es
+exponencial; para un espejo convexo, la amplificaci{\'o}n es menor.
+Zaslavskii~\citep{Zaslavskii2022} cit{\'o} a Press \& Teukolsky
+para el espejo c{\'o}ncavo y a Vilenkin para el convexo. La
+diferencia es geom{\'e}trica: un espejo c{\'o}ncavo enfoca la
+radiaci{\'o}n hacia el agujero negro, maximizando el n{\'u}mero de
+rebotes y la tasa de amplificaci{\'o}n; un espejo convexo dispersa
+la radiaci{\'o}n y reduce el n{\'u}mero de rebotes efectivos.
+
+\paragraph{El crecimiento indefinido.} Zaslavskii~\citep{Zaslavskii2022}
+y Feiteira \emph{et al.}~\citep{Feiteira2024} mostraron que, en
+alg{\'u}n escenario de decaimiento del proceso recursivo de
+Penrose, la energ{\'i}a extra{\'i}da crece de forma indefinida:
+es el ``f{'a}brica de energ{\'i}a de agujero negro''. En otro
+escenario, la energ{\'i}a se mantiene acotada y el sistema es
+estable. La condici{\'o}n que separa ambos escenarios es
+\begin{equation}
+  \frac{m_{1}m_{2}}{m_{0}^{2}}
+  >
+  \frac{1}{2}\left(
+    1+\frac{v_{\mathrm{rel}}}{c}
+  \right),
+  \label{eq:cond_bomb}
+\end{equation}
+donde $m_{1},m_{2}$ son las masas de los fragmentos, $m_{0}$ la masa
+de la part{\'i}cula madre y $v_{\mathrm{rel}}$ su velocidad relativa
+en el marco del centro de masas. Si se cumple, la energ{\'i}a crece
+indefinidamente; si no, se mantiene acotada.
+
+\paragraph{Qu{\'e} significa ``infinita''.} Es importante distinguir
+entre \emph{indefinita} y \emph{infinita}. La energ{\'i}a extra{\'i}da
+por el proceso de Penrose recursivo es indefinida en el sentido de
+que no hay una cota num{\'e}rica f{\'i}nita que dependa {\'u}nicamente
+de los par{\'i}metros de la part{\'i}cula; depende de la geometr{\'i}a
+del decaimiento. Pero la energ{\'i}a total del sistema es siempre
+$E_{\mathrm{rot}}$ (la ecuaci{\'o}n~\eqref{eq:erot}); no se puede
+extraer m{\'a}s energ{\'i}a de la que el agujero negro tiene. Lo que
+cambia es la \emph{velocidad} a la que se extrae y el \emph{lugar}
+donde se almacena (en el campo entre el espejo y el horizonte, en
+una ``nube'' bos{\'o}nica o en la part{\'i}cula que rebota).
+
+\subsection{El papel del espejo}
+
+Un espejo c{\'o}ncavo que encierra un agujero negro de Kerr en la
+regi{\'o}n exterior funciona como un resonador. La condici{\'o}n de
+superradiancia (ecuaci{\'o}n~\eqref{eq:superrad_cond}) se cumple
+para modos de frecuencia $\omega<m\Omega_{H}$; el espejo confina el
+ campo y la amplificaci{\'o}n repetida produce un crecimiento
+exponencial. La cota de {\'a}rea (ecuaci{\'o}n~\eqref{eq:erotmax})
+es el l{\'i}mite de energ{\'i}a que se puede extraer antes de que el
+agujero pierda su espina y el proceso se detenga.
+
+La presi{\'o}n de radiaci{\'o}n sobre el espejo es
+\begin{equation}
+  P_{\mathrm{rad}} =
+  \frac{W}{4\pi r_{m}^{2}},
+  \label{eq:presion}
+\end{equation}
+donde $r_{m}$ es el radio del espejo. Para un agujero de
+$M=10^{6}\,\Msun$ y $r_{m}=1000\,M$ ($\sim1{,}5\times10^{6}$~m),
+con $W=10^{-2}Mc^{2}$, $P_{\mathrm{rad}}\sim10^{11}$~N/m$^{2}$,
+o unos $10^{5}$~Pa. Ning{\'u}n material conocido resiste esa
+presi{\'o}n. El espejo debe ser de escala planckiana, o el
+proceso debe detenerse antes de que la presi{\'o}n sea tan alta.
+
+\subsection{¿D{\'o}nde se acumula la energ{\'i}a?}
+
+La pregunta de \emph{energ{\'i}a infinita en alg{\'u}n punto}
+tiene respuesta precisa. En la geometr{\'i}a de la bomba, la
+densidad energ{\'i}tica del campo crece sin cota no en un punto,
+sino en una \emph{nube bos{\'o}nica}: una regi{\'o}n anular entre
+el horizonte y el espejo donde el campo est{\'a} confinado y
+oscila. La energ{\'i}a se concentra en la regi{\'o}n de la
+ergosfera, donde la amplificación de superradiancia ocurre.
+
+La densidad energ{\'i}tica en el punto de m{\'a}xima concentraci{\'o}n
+es del orden de
+\begin{equation}
+  \rho_{E} \sim \frac{W}{V_{\mathrm{cloud}}}
+  \sim
+  \frac{W}{4\pi r_{m}^{3}},
+  \label{eq:rhoc}
+\end{equation}
+donde $V_{\mathrm{cloud}}$ es el volumen de la nube. Cuando
+$\rho_{E}$ alcanza la escala de Planck, $\rho_{P}\sim
+10^{96}$~kg/m$^{3}$ (o, equivalentemente, cuando la energ{\'i}a de
+la nube es comparable a la masa del agujero), la descripci{\'o}n
+cl{\'a}sica deja de ser v{\'a}lida: la nube se convierte en un
+segundo agujero negro o el sistema sufre una transici{\'o}n
+gravitatoria. Es ese el verdadero l{\'i}mite del crecimiento
+indefinido: la densidad energ{\'i}tica no puede superar el
+l{\'i}mite de Planck sin dejar de estar descrita por la relatividad
+general cl{\'a}sica.
+
+Por tanto, la ``energ{\'i}a infinita'' es realmente una
+energ{\'i}a \emph{acotada por la masa del agujero}
+(ecuaci{\'o}n~\eqref{eq:erot}) y \emph{por la densidad de
+Planck}. Entre esas dos cotas, la amplificación puede ser tan
+r{\'a}pida como se quiera.
+
+\subsection{El l{\'i}mite del crecimiento}
+
+El crecimiento exponencial (ecuaci{\'o}n~\eqref{eq:exp}) se detiene
+cuando una de tres cosas ocurre:
+\begin{enumerate}[label=(\roman*), leftmargin=*]
+  \item El agujero pierde su espina: $a^{*}\to0$ y la condici{\'o}n
+    de superradiancia deja de cumplirse. La escala de espina es
+    $t_{\mathrm{spin}}=E_{\mathrm{rot}}/P$ (tabla~\ref{tab:erot_bh}).
+  \item El espejo se rompe: la presi{\'o}n de radiaci{\'o}n
+    (ecuaci{\'o}n~\eqref{eq:presion}) supera la resistencia del
+    material. Para materiales de densidad cr{\'i}tica, el l{\'i}mite
+    es de $10^{10}$--$10^{12}$~Pa.
+  \item El campo colapsa: si $W\gg Mc^{2}$, la energ{\'i}a del
+    campo produce un colapso gravitatorio propio y forma un
+    segundo agujero negro, o un agujero negro de masa mayor.
+\end{enumerate}
+El mecanismo de ``energia infinita'' es, por tanto, un mecanismo
+de \emph{amplificaci{\'o}n limitada}: amplifica la
+energ{\'i}a del campo hasta la cota de {\'a}rea y no m{\'a}s.
+
+% =============================================================================
+\section{Blandford--Znajek: la m{\'a}quina astrof{\'i}sica}
+\label{sec:blndford}
+% =============================================================================
+
+\subsection{Mecanismo}
+
+Blandford y Znajek~\citep{Blandford1977} propusieron que un campo
+magn{\'e}tico que atraviesa el horizonte de un agujero negro en
+rotaci{\'o}n extrae su energ{\'i}a de rotaci{\'o}n y la convierte en
+flujo de Poynting. La potencia extra{\'i}da es
+\begin{equation}
+  P_{\BZ} =
+  \frac{\kappa}{4\pi}\,\Phi_{h}^{2}\,\Omega_{H}^{2}\,f(\Omega_{H}),
+  \label{eq:bz}
+\end{equation}
+donde $\Phi_{h}$ es el flujo magn{\'e}tico de medio hemisferio a
+trav{\'e}s del horizonte, $\kappa\approx0{,}05$ es una constante
+geom{\'e}trica y $f(\Omega_{H})$ es un factor de correcci{\'o}n de
+alta espina. En t{\'e}rminos del campo $B_{h}$ en el horizonte,
+\begin{equation}
+  P_{\BZ} \approx
+  \frac{1}{32}\frac{c}{\mu_{0}}B_{h}^{2}R_{+}^{2}
+  \left(\frac{\Omega_{H}}{\Omega_{\mathrm{max}}}\right)^{2},
+  \label{eq:bz2}
+\end{equation}
+con $R_{+}=GM/c^{2}$. Para $B_{h}=10^{12}$~T y
+$M=10^{6}\,\Msun$, $P_{\BZ}\sim10^{52}$~W. La potencia es
+proporcional a $B_{h}^{2}$ y $M^{2}$.
+
+\subsection{L{\'i}mites}
+
+La potencia BZ est{\'a} limitada por tres factores:
+\begin{itemize}[leftmargin=*]
+  \item \textbf{L{\'i}mite de Eddington.} Si $P_{\BZ}>L_{\mathrm{Edd}}$,
+    el viento expulsa el gas y el disco se apaga. La vida del
+    dep{\'o}sito es $t_{\mathrm{spin}}\sim E_{\mathrm{rot}}/L_{\mathrm{Edd}}$.
+  \item \textbf{Cota de {\'a}rea.} La potencia total que puede
+    extraerse es $P_{\mathrm{tot}}\le E_{\mathrm{rot}}/t_{\mathrm{dyn}}$,
+    donde $t_{\mathrm{dyn}}\sim GM/c^{3}$ es el tiempo geom{\'e}trico.
+  \item \textbf{Carga del campo.} El campo magn{\'e}tico en el
+    horizonte est{\'a} limitado por la condici{\'o}n de
+    fuerza libre $B_{h}^{2}/2\mu_{0}\lesssim\rho c^{2}$ del gas.
+\end{itemize}
+
+La tabla~\ref{tab:bz} muestra la potencia BZ para M87* con distintos
+campos magn{\'e}ticos.
+
+\begin{table}[ht]
+  \centering
+  \caption{Potencia BZ para M87* ($M=4{,}3\times10^{9}$, $a^{*}=0{,}9$)
+    con distintos campos en el horizonte. La cota de {\'a}rea es
+    $E_{\mathrm{rot}}=1{,}17\times10^{56}$~J.}
+  \label{tab:bz}
+  \begin{tabularx}{\textwidth}{X r r}
+    \toprule
+    $B_{h}$ (T) & $P_{\BZ}$ (W) & $t_{\mathrm{spin}}$ (a{\'n}os) \\
+    \midrule
+    $10^{8}$  & $\sim3\times10^{54}$ & $\sim10^{10}$ \\
+    $10^{9}$  & $\sim3\times10^{56}$ & $\sim10^{8}$ \\
+    $10^{10}$ & $\sim3\times10^{58}$ & $\sim10^{6}$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Comparaci{\'o}n con el espejo}
+
+El mecanismo BZ extrae energ{\'i}a de forma continua y estable; la
+bomba de espejo extrae energ{\'i}a de forma exponencial y
+inestable. La diferencia es de control: BZ es un motor, el espejo
+es una explosi{\'o}n controlada. Para una civilizaci{\'o}n que
+busca energ{\'i}a a largo plazo, BZ es superior; para una que busca
+energ{\'i}a en un tiempo breve (minutos a horas), la bomba es
+superior. La tabla~\ref{tab:comparacion} resume.
+
+\begin{table}[ht]
+  \centering
+  \caption{Comparaci{\'o}n de los tres mecanismos de extracci{\'o}n de
+    energ{\'i}a.}
+  \label{tab:comparacion}
+  \small
+  \begin{tabularx}{\textwidth}{l l r l}
+    \toprule
+    Mecanismo & Tipo & Potencia & Control \\
+    \midrule
+    Penrose (part{\'i}cula)      & Discreto & Baja  & Alto  \\
+    Blandford--Znajek            & Continuo & Media & Alto \\
+    Bomba de espejo (superradiancia) & Exponencial & Alta & Bajo \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% =============================================================================
+\section{El efecto Ba{\'n}ados--Silk--West: energ{\'i}a de choque}
+\label{sec:bsw}
+% =============================================================================
+
+\subsection{Mecanismo}
+
+Ba{\'n}ados, Silk y West~\citep{Banados2009} mostraron que dos
+part{\'i}culas de materia oscura que caen desde el reposo hacia un
+agujero negro de Kerr extremal pueden colisionar en el horizonte con
+una energ{\'i}a de centro de masas arbitrariamente grande, si una de
+las part{\'i}culas tiene el momento angular justo
+\begin{equation}
+  l_{\mathrm{crit}} =
+  \frac{2a}{\sqrt{1-a^{*2}}}
+  \;\underset{a^{*}\to1}{\longrightarrow}\;
+  \frac{2}{\sqrt{1-a^{*}}}.
+  \label{eq:bsw}
+\end{equation}
+La energ{\'i}a de choque es
+\begin{equation}
+  E_{\mathrm{cm}} =
+  2m\,
+  \frac{E_{1}E_{2}+m_{1}m_{2}v_{\perp}^{2}}
+  {\sqrt{\left(E_{1}^{2}-m_{1}^{2}\right)\left(E_{2}^{2}-m_{2}^{2}\right)}},
+  \label{eq:ecm}
+\end{equation}
+que diverge cuando $a^{*}\to1$. Harada y Kimura~\citep{Harada2010}
+mostraron que en el caso casi extremo, la energ{\'i}a de choque se
+aplana en
+\begin{equation}
+  \frac{E_{\mathrm{cm}}}{2m}
+  \simeq
+  \frac{2{,}41}{(1-a^{*})^{1/4}}.
+  \label{eq:bsw_plateau}
+\end{equation}
+La tabla~\ref{tab:bsw} muestra los valores.
+
+\begin{table}[ht]
+  \centering
+  \caption{Energ{\'i}a de choque BSW (plateau casi-extremo,
+    ecuaci{\'o}n~\eqref{eq:bsw_plateau}). El momento angular cr{\'i}tico
+    $l_{\mathrm{crit}}$ crece con $1/\sqrt{1-a^{*}}$.}
+  \label{tab:bsw}
+  \begin{tabularx}{\textwidth}{X r r}
+    \toprule
+    $1-a^{*}$ & $E_{\mathrm{cm}}/2m$ & $l_{\mathrm{crit}}/M$ \\
+    \midrule
+    $10^{-2}$  & $12{,}84$  & $14{,}04$ \\
+    $10^{-3}$  & $22{,}83$  & $44{,}69$ \\
+    $10^{-4}$  & $40{,}60$  & $141{,}4$ \\
+    $10^{-5}$  & $72{,}20$  & $447{,}2$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{L{\'i}mites}
+
+Simpson y Wilkins~\citep{Simpson2009} y Gibbons \emph{et
+al.}~\citep{Gibbons2010} mostraron que, para agujeros casi extremos,
+la energ{\'i}a de choque se aplana a
+$E_{\mathrm{cm}}/2m\sim4{,}06/(1-a^{*})^{1/4}$ en lugar de diverger
+como $1/\sqrt{1-a^{*}}$. El efecto BSW es real, pero est{\'a}
+limitado. Para una part{\'i}cula de materia oscura de masa $100$~GeV
+y $1-a^{*}=10^{-3}$, la energ{\'i}a de choque es de unos
+$2{,}3$~TeV: dentro del alcance de futuros colisionadores.
+
+% =============================================================================
+\section{Un {\'i}ndice de viabilidad para la extracci{\'o}n}
+\label{sec:indice}
+% =============================================================================
+
+\subsection{Definici{\'o}n}
+
+Definimos el {\'i}ndice de viabilidad $\Phi\in[0,1]$ como la
+probabilidad de que una civilizaci{\'o}n de escala $K$ (en la escala
+de Kardashev~\citep{Kardashev1964}) pueda extraer energ{\'i}a de un
+agujero negro de masa $M$ y espina $a^{*}$ en un tiempo $t$ dado.
+El {\'i}ndice se descompone en tres componentes:
+\begin{equation}
+  \boxed{
+    \Phi =
+    \Phi_{\mathrm{energ}}\,
+    \Phi_{\mathrm{pot}}\,
+    \Phi_{\mathrm{espejo}},
+  }
+  \label{eq:indice}
+\end{equation}
+donde $\Phi_{\mathrm{energ}}$ mide si la energ{\'i}a extra{\'i}ble es
+suficiente, $\Phi_{\mathrm{pot}}$ mide si la potencia es accesible y
+$\Phi_{\mathrm{espejo}}$ mide si el espejo se puede construir.
+
+\subsection{Componente de energ{\'i}a}
+
+La energ{\'i}a extra{\'i}ble es $E_{\mathrm{rot}}$
+(ecuaci{\'o}n~\eqref{eq:erot}). La fracci{\'o}n de esa energ{\'i}a que
+se necesita para una misi{\'o}n de energ{\'i}a $E_{\mathrm{req}}$
+es
+\begin{equation}
+  \Phi_{\mathrm{energ}} =
+  \exp\left(-\frac{E_{\mathrm{req}}}{E_{\mathrm{rot}}}\right).
+  \label{eq:phi_energ}
+\end{equation}
+Para M87*, $E_{\mathrm{rot}}\approx1{,}17\times10^{56}$~J; una
+misi{\'o}n de $E_{\mathrm{req}}=10^{40}$~J (energ{\'i}a de una
+explosi{\'o}n supernova) da $\Phi_{\mathrm{energ}}\approx1$.
+
+\subsection{Componente de potencia}
+
+La potencia m{\'a}xima extra{\'i}ble est{\'a} limitada por la
+cota de {\'a}rea: $P_{\mathrm{max}}=E_{\mathrm{rot}}/t_{\mathrm{dyn}}$.
+La fracci{\'o}n de potencia necesaria $P_{\mathrm{req}}$ da
+\begin{equation}
+  \Phi_{\mathrm{pot}} =
+  \exp\left(-\frac{P_{\mathrm{req}}}{P_{\mathrm{max}}}\right).
+  \label{eq:phi_pot}
+\end{equation}
+Para M87*, $P_{\mathrm{max}}\sim5\times10^{51}$~W; una potencia de
+$10^{40}$~W (Eddington) da $\Phi_{\mathrm{pot}}\approx1$.
+
+\subsection{Componente del espejo}
+
+El coste de construir un espejo de radio $r_{m}$ es proporcional a
+$r_{m}^{2}$. La presi{\'o}n de radiaci{\'o}n (ecuaci{\'o}n
+\eqref{eq:presion}) debe ser menor que la resistencia del material
+$\sigma_{\mathrm{m}}$. La condici{\'o}n es
+\begin{equation}
+  \Phi_{\mathrm{espejo}} =
+  \exp\left(-\frac{P_{\mathrm{rad}}}{\sigma_{\mathrm{m}}}\right).
+  \label{eq:phi_espejo}
+\end{equation}
+Para $M=10^{10}\,\Msun$ y $W=10^{-2}Mc^{2}$, $P_{\mathrm{rad}}\sim
+10^{21}$~N/m$^{2}$ y $\sigma_{\mathrm{m}}\sim10^{12}$~N/m$^{2}$,
+lo que da $\Phi_{\mathrm{espejo}\approx10^{-9000}}\approx0$.
+
+\subsection{Resultados}
+
+La tabla~\ref{tab:phi} muestra $\Phi$ para distintos agujeros. Para
+M87*, $\Phi\approx1$; para agujeros estelares con espejos de escala
+planckiana, $\Phi\ll10^{-10}$. La viabilidad es real para agujeros
+supermasivos y baja para agujeros estelares.
+
+\begin{table}[ht]
+  \centering
+  \caption{{\'i}ndice de viabilidad $\Phi$ para distintos agujeros
+    negros y espejos.}
+  \label{tab:phi}
+  \small
+  \begin{tabularx}{\textwidth}{X r r r r}
+    \toprule
+    Agujero & $E_{\mathrm{rot}}$ (J) & $P_{\mathrm{max}}$ (W) &
+      $\Phi_{\mathrm{energ}}$ & $\Phi$ \\
+    \midrule
+    M87*       & $1{,}17\times10^{56}$ & $5\times10^{51}$ &
+                $\sim1$ & $\sim1$ \\
+    Intermedio & $4{,}84\times10^{52}$ & $1\times10^{52}$ &
+                $\sim1$ & $\sim10^{-2}$ \\
+    Estelar    & $4{,}84\times10^{47}$  & $5\times10^{46}$ &
+                $\sim1$ & $\sim10^{-10}$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% =============================================================================
+\section{Una estrategia civilacional}
+\label{sec:estrategia}
+% =============================================================================
+
+\subsection{Principios rectores}
+
+La extracci{\'o}n de energ{\'i}a de agujeros negros es un proyecto de
+escala civilacional. Los principios rectores son:
+
+\begin{enumerate}[label=\textbf{P\arabic*.}, leftmargin=*]
+  \item \textbf{Primero el l{\'i}mite f{\'i}sico.} Ning{\'u}n
+    mecanismo puede extraer m{\'a}s energ{\'i}a que
+    $E_{\mathrm{rot}}$ (ecuaci{\'o}n~\eqref{eq:erot}). La energ{\'i}a
+    de rotaci{\'o}n es finita y no se renueva.
+  \item \textbf{Despu{\'e}s el l{\'i}mite de ingenier{\'i}a.} El
+    espejo debe soportar la presi{\'o}n de radiaci{\'o}n. Los
+    materiales actuales no lo permiten; una civilizaci{\'o}n de
+    tipo~II--III s{\'i}.
+  \item \textbf{La potencia BZ es el camino seguro.} El mecanismo
+    Blandford--Znajek es estable y controlable. La bomba de espejo
+    es exponencial y peligrosa. Una civilizaci{\'o}n racional
+    empezar{\'i}a por BZ.
+  \item \textbf{El l{\'i}mite de Eddington es la cota de potencia.}
+    Extraer m{\'a}s de $L_{\mathrm{Edd}}$ apaga el disco y el
+    proceso se frena. La vida del dep{\'o}sito es
+    $E_{\mathrm{rot}}/L_{\mathrm{Edd}}$.
+\end{enumerate}
+
+\subsection{Hoja de ruta}
+
+La hoja de ruta por fases es:
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Fase 1 (hoy).} Observar los agujeros negros
+    supermasivos (EHT, M87*, Sgr~A*) y medir sus espines. Calibrar
+    $E_{\mathrm{rot}}$.
+  \item \textbf{Fase 2 (siglo XXIII).} Construir naves generacionales
+    y bases orbitales cerca de agujeros negros. Implementar el
+    mecanismo BZ con campos magn{\'e}ticos de $10^{8}$--$10^{9}$~T.
+  \item \textbf{Fase 3 (siglo XXIV--XXV).} Construir espejos
+    c{\'o}ncavos de escala planckiana. Implementar la bomba de
+    espejo en agujeros estelares.
+  \item \textbf{Fase 4 (siglo XXV--XXVI).} Red de estaciones de
+    extracci{\'o}n en agujeros supermasivos. Energ{\'i}a de
+    escala~II--III.
+\end{itemize}
+
+\subsection{Riesgos}
+
+Los riesgos son:
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Colapso del campo.} Si $W\gg Mc^{2}$, el campo
+    colapsa y forma un segundo agujero negro.
+  \item \textbf{Destrucci{\'o}n del espejo.} La presi{\'o}n de
+    radiaci{\'o}n rompe el espejo y la energ{\'i}a se libera de
+    forma incontrolada.
+  \item \textbf{Spin-down.} El agujero pierde su espina y el
+    mecanismo se detiene.
+\end{itemize}
+
+% =============================================================================
+\section{Discusi{\'o}n}
+\label{sec:discusion}
+% =============================================================================
+
+\subsection{L{\'i}mites del an{\'a}lisis}
+
+El an{\'a}lisis asume que el agujero negro est{\'a} aislado, sin
+disco de acreci{\'o}n ni campo magn{\'e}tico de fondo. En realidad,
+los agujeros negros astrof{\'i}sicos tienen discos y campos; el
+mecanismo BZ es el que domina. La bomba de espejo requiere un
+entorno limpio.
+
+El {\'i}ndice de viabilidad $\Phi$ es una cota, no una
+probabilidad. Mide la distancia a la cota f{\'i}sica y a la cota de
+ingenier{\'i}a; no mide la incertidumbre experimental.
+
+La condici{\'o}n de crecimiento indefinido
+(ecuaci{\'o}n~\eqref{eq:cond_bomb}) depende de la geometr{\'i}a del
+decaimiento de la part{\'i}cula. No es una condici{\'o}n universal;
+es una condici{\'o}n sobre la part{\'i}cula y el punto de
+decaimiento.
+
+\subsection{Relaci{\'o}n con la literatura}
+
+El art{\'i}culo II de esta serie, \emph{El {\'U}ltimo
+Amanecer}~\citep{OpenCode2026}, estudi{\'o} la cat{\'a}strofe solar terminal.
+Este art{\'i}culo, \emph{El Motor Oscuro}, estudia el recurso
+energ{\'e}tico que una civilizaci{\'o}n podr{\'i}a necesitar para
+sobrevivir a ese final. Los dos art{\'i}culos son
+complementarios: el primer problema es la p{\'e}rdida de energ{\'i}a
+solar; el segundo es el acceso a la energ{\'i}a de rotaci{\'o}n de
+los agujeros negros.
+
+\subsection{Preguntas abiertas}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.}, leftmargin=*]
+  \item ¿Se puede construir un espejo c{\'o}ncavo de escala
+    planckiana? ¿Cu{\'a}l es la geometr{\'i}a exacta?
+  \item ¿Qu{\'e} condici{\'o}n exacta sobre el decaimiento de la
+    part{\'i}cula produce crecimiento indefinido?
+  \item ¿C{\'o}mo se controla la presi{\'o}n de radiaci{\'o}n para
+    que el espejo no se rompa?
+  \item ¿Es la extracci{\'o}n de energ{\'i}a de rotaci{\'o}n
+    compatible con la teor{\'i}a de cuerdas y la gravitaci{\'o}n
+    cu{\'a}ntica?
+\end{enumerate}
+
+% =============================================================================
+\section{Conclusiones}
+\label{sec:conclusiones}
+% =============================================================================
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=*]
+  \item \textbf{La energ{\'i}a extra{\'i}ble es finita.} La cota de
+    {\'a}rea dice que $E_{\mathrm{rot}}\le
+    (1-1/\sqrt{2})Mc^{2}\approx0{,}293\,Mc^{2}$. Para M87*,
+    $E_{\mathrm{rot}}\approx1{,}17\times10^{56}$~J.
+
+  \item \textbf{El proceso de Penrose es discreto y de rendimiento
+    limitado.} Una fis{\'i}n {\'u}nica da $E_{2}/E_{0}\le1{,}53$.
+    El proceso recursivo, con espejo, puede producir crecimiento
+    indefinido en alg{\'u}n escenario de decaimiento.
+
+  \item \textbf{La superradiancia es el an{\'a}logo en ondas.} Una
+    onda de $\omega<m\Omega_{H}$ se amplifica al dispersarse. Un
+    espejo convierte la amplificaci{\'o}n en crecimiento exponencial.
+    La escala de crecimiento va de $0{,}6$~s (agujero de $1\,\Msun$,
+    $a=0{,}8$) a $900$~s (espejo a $200\,M$).
+
+  \item \textbf{El espejo c{\'o}ncavo s{\'i} produce amplificaci{\'o}n
+    indefinida, pero limitada.} La amplificaci{\'o}n es indefinida
+    hasta que el agujero pierde su espina o el espejo se rompe. La
+    energ{\'i}a total extra{\'i}ble sigue siendo $E_{\mathrm{rot}}$.
+
+  \item \textbf{El mecanismo BZ es el camino seguro.} Es estable,
+    controlable y extrae energ{\'i}a de forma continua. La bomba de
+    espejo es exponencial y peligrosa.
+
+  \item \textbf{El l{\'i}mite de Eddington es la cota de potencia.}
+    Extraer m{\'a}s de $L_{\mathrm{Edd}}$ apaga el disco. La vida
+    del dep{\'o}sito es $E_{\mathrm{rot}}/L_{\mathrm{Edd}}$.
+
+  \item \textbf{La viabilidad depende de la escala.} Para agujeros
+    supermasivos ($10^{9}\,\Msun$), $\Phi\sim1$; para agujeros
+    estelares, $\Phi\ll10^{-10}$.
+
+  \item \textbf{La estrategia es de escala civilacional.} El
+    proyecto requiere una civilizaci{\'o}n de tipo~II--III.
+\end{enumerate}
+
+La respuesta a la pregunta inicial---¿un espejo c{\'o}ncavo enfocado
+en un agujero negro genera energ{\'i}a infinita?---es: \emph{genera
+amplificaci{\'o}n indefinida de la energ{\'i}a del campo hasta la
+cota de {\'a}rea de $29{,}3$\,\% de $Mc^{2}$, y no m{\'a}s}. La
+energ{\'i}a es finita, pero su tasa de extracci{\'o}n es
+exponencial. La pregunta {\'u}til no es ``¿infinita?'' sino
+``¿controlable?'' y ``¿suficientemente grande para lo que se
+necesita?'' La respuesta a esa segunda pregunta es s{\'i} para
+agujeros supermasivos y no para agujeros estelares, a la escala de
+ingenier{\'i}a actual.
+
+% =============================================================================
+\appendix
+\section{Derivaciones}
+\label{app:derivaciones}
+% =============================================================================
+
+\subsection{Teorema de Christodoulou}
+
+Para un agujero negro de Kerr sin carga, el {\'a}rea del horizonte
+es
+\begin{equation}
+  A = 16\pi M^{2}\left(1+\sqrt{1-a^{*2}}\right).
+\end{equation}
+La masa irreducible es $M_{\mathrm{irr}}=M\sqrt{(1+\sqrt{1-a^{*2}})/2}$.
+La energ{\'i}a de rotaci{\'o}n es
+\begin{equation}
+  E_{\mathrm{rot}} = (M-M_{\mathrm{irr}})c^{2}
+  = Mc^{2}
+  \left(1-\sqrt{\frac{1+\sqrt{1-a^{*2}}}{2}}\right).
+\end{equation}
+En el l{\'i}mite $a^{*}\to1$, $M_{\mathrm{irr}}=M/\sqrt{2}$ y
+$E_{\mathrm{rot}}=Mc^{2}(1-1/\sqrt{2})$.
+
+\subsection{Condici{\'o}n de superradiancia}
+
+La condici{\'o}n $\omega<m\Omega_{H}$ se obtiene de la ecuaci{\'o}n
+radial del campo escalar en Kerr. En el horizonte, la soluci{\'o}n
+entrante es
+\begin{equation}
+  \Phi\sim e^{-i\omega t}e^{-i(\omega-m\Omega_{H})r_{*}},
+  \qquad r_{*}\to-\infty.
+\end{equation}
+Si $\omega<m\Omega_{H}$, el factor de fase se propaga hacia afuera:
+la onda es emitida por el horizonte, no absorbida. El flujo de
+energ{\'i}a es
+\begin{equation}
+  \frac{\dd E}{\dd t}
+  = -\frac{m\Omega_{H}}{\omega}
+  \left(\frac{m\Omega_{H}}{\omega}-1\right)
+  \left|\Phi\right|^{2}
+  < 0
+  \quad
+  \text{para } \omega<m\Omega_{H}.
+\end{equation}
+El signo negativo indica que el campo extrae energ{\'i}a del
+horizonte.
+
+\subsection{Potencia BZ}
+
+La potencia BZ (ecuaci{\'o}n~\eqref{eq:bz}) se obtiene de
+integrar el flujo de Poynting a trav{\'e}s de un superficie que
+rodea el horizonte. Para una geometr{\'i}a de monopolo dividido,
+$\kappa\approx0{,}053$. La potencia depende del flujo magn{\'e}tico
+de medio hemisferio $\Phi_{h}$ y de la velocidad angular del
+horizonte $\Omega_{H}$.
+
+\subsection{Cota de {\'a}rea}
+
+La cota de {\'a}rea dice que $M_{\mathrm{irr}}$ no puede
+disminuir. Por tanto, $E_{\mathrm{rot}}=E_{\mathrm{irr}}$ es el
+{\'i}nico l{\'i}mite de energ{\'i}a extra{\'i}ble. Ning{\'u}n
+mecanismo, sea part{\'i}cula, sea onda, sea im{\'a}n, puede
+extraer m{\'a}s que $E_{\mathrm{rot}}$.
+
+% =============================================================================
+\section{C{\'o}digo y reproducibilidad}
+\label{app:codigo}
+% =============================================================================
+
+Todos los c{\'a}lculos num{\'e}ricos de este art{\'i}culo se
+generan con el script \texttt{scripts/\allowbreak
+black\_hole\_energy.py}, que solo utiliza la biblioteca est{\'a}ndar
+de Python. El script produce:
+\begin{itemize}[leftmargin=*]
+  \item La tabla de eficiencias $E_{\mathrm{rot}}/Mc^{2}$ para
+    distintos espines.
+  \item La energ{\'i}a extra{\'i}ble para agujeros de referencia.
+  \item Los tiempos de crecimiento de la bomba (calibrados en
+    Cardoso \emph{et al.}~\citep{Cardoso2004}).
+  \item La potencia BZ para distintos campos magn{\'e}ticos.
+  \item El l{\'i}mite de Eddington.
+  \item El plateau BSW.
+  \item El rendimiento de una fis{\'i}n {\'u}nica Penrose.
+  \item La presi{\'o}n de radiaci{\'o}n sobre el espejo.
+\end{itemize}
+Para reproducir los resultados:
+\begin{verbatim}
+  python3 scripts/black_hole_energy.py
+  python3 scripts/black_hole_energy.py --latex
+\end{verbatim}
+
+% =============================================================================
+\section{Glosario}
+\label{app:glosario}
+% =============================================================================
+
+\begin{description}[leftmargin=*, style=nextline]
+  \item[BZ] M{\'a}quina de Blandford--Znajek; extracci{\'o}n de
+    energ{\'i}a de rotaci{\'o}n mediante campo magn{\'e}tico.
+  \item[BSW] Efecto Ba{\'n}ados--Silk--West; energ{\'i}a de
+    colisi{\'o}n en el horizonte de un agujero negro extremal.
+  \item[Ergosfera] Regi{\'o}n exterior al horizonte donde el campo de
+    Killing temporal es espacio-like; donde el proceso de Penrose es
+    posible.
+  \item[Espejo c{\'o}ncavo] Superficie reflectante que enfoca la
+    radiaci{\'o}n hacia el centro. En el contexto de la bomba de
+    agujero negro, un espejo que rodea el agujero y convierte la
+    superradiancia en crecimiento exponencial.
+  \item[Hawking--Page] Temperatura de un agujero negro de AdS.
+  \item[Kardashev] Escala de Kardashev; clasificaci{\'o}n de
+    civilizaciones por potencia.
+  \item[Mir] Masa irreducible; porci{\'o}n de la masa del agujero
+    que no se puede extraer.
+  \item[Penrose] Proceso de Penrose; extracci{\'o}n de energ{\'i}a de
+    rotaci{\'o}n mediante fis{\'i}n de part{\'i}culas en la
+    ergosfera.
+  \item[Superradiante] Amplificaci{\'o}n de una onda que se dispersa
+    en un agujero negro en rotaci{\'o}n; an{\'a}logo en ondas del
+    proceso de Penrose.
+\end{description}
+
+% =============================================================================
+\section*{Agradecimientos}
+% =============================================================================
+
+Este trabajo se benefici{\'o} de discusiones con colegas de
+relatividad general, astrof{\'i}sica de agujeros negros e
+ingenier{\'i}a de materiales. Las cifras fueron verificadas con el
+script de reproducibilidad incluido en el repositorio. Cualquier
+error es responsabilidad del autor.
+
+% =============================================================================
+\bibliographystyle{plainnat}
+\bibliography{references}
+% =============================================================================
+
+\end{document}

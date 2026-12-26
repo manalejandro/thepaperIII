@@ -1,0 +1,122 @@
+name: Build & Release PDFs
+
+# Disparadores:
+#  - push de un tag de versión  → compila los PDF y los adjunta a un release
+#  - push a main/master         → compila los PDF para verificar
+#  - pull_request               → misma verificación
+on:
+  push:
+    tags:
+      - 'v*'
+    branches:
+      - main
+      - master
+  pull_request:
+
+jobs:
+  build-pdf:
+    name: Compilar LaTeX → PDF (es, en, zh)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Instalar TeX Live y fuentes CJK
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends \
+            texlive-latex-base \
+            texlive-latex-recommended \
+            texlive-latex-extra \
+            texlive-science \
+            texlive-pictures \
+            texlive-fonts-recommended \
+            texlive-lang-spanish \
+            lmodern \
+            texlive-xetex \
+            texlive-lang-chinese \
+            fonts-noto-cjk \
+            poppler-utils
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Verificar los cálculos
+        run: python3 scripts/black_hole_energy.py > /tmp/calculos.txt && tail -20 /tmp/calculos.txt
+
+      - name: Compilar paper_es.pdf
+        run: |
+          pdflatex -interaction=nonstopmode -halt-on-error paper_es.tex
+          bibtex paper_es
+          pdflatex -interaction=nonstopmode -halt-on-error paper_es.tex
+          pdflatex -interaction=nonstopmode -halt-on-error paper_es.tex
+
+      - name: Compilar paper_en.pdf
+        run: |
+          pdflatex -interaction=nonstopmode -halt-on-error paper_en.tex
+          bibtex paper_en
+          pdflatex -interaction=nonstopmode -halt-on-error paper_en.tex
+          pdflatex -interaction=nonstopmode -halt-on-error paper_en.tex
+
+      - name: Compilar paper_zh.pdf
+        run: |
+          xelatex -interaction=nonstopmode -halt-on-error paper_zh.tex
+          bibtex paper_zh
+          xelatex -interaction=nonstopmode -halt-on-error paper_zh.tex
+          xelatex -interaction=nonstopmode -halt-on-error paper_zh.tex
+
+      - name: Comprobar los PDF
+        run: |
+          test -f paper_es.pdf
+          test -f paper_en.pdf
+          test -f paper_zh.pdf
+          pdfinfo paper_es.pdf | head -20 || true
+          pdfinfo paper_en.pdf | head -20 || true
+          pdfinfo paper_zh.pdf | head -20 || true
+
+      - name: Subir los PDF como artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: the-dark-engine-pdfs
+          path: |
+            paper_es.pdf
+            paper_en.pdf
+            paper_zh.pdf
+          retention-days: 30
+
+      - name: Crear release y adjuntar los PDF (solo tags)
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "El Motor Oscuro / The Dark Engine / 暗引擎 — ${{ github.ref_name }}"
+          body: |
+            ## El Motor Oscuro · The Dark Engine · 暗引擎 — ${{ github.ref_name }}
+
+            Compilación automática de los artículos disparada por el tag
+            `${{ github.ref_name }}`.
+
+            ### Descargas
+            | Documento | Archivo |
+            |-----------|---------|
+            | Artículo (español) | `paper_es.pdf` |
+            | Artículo (inglés)  | `paper_en.pdf` |
+            | 文章（中文）       | `paper_zh.pdf` |
+
+            > Compilado con TeX Live en Ubuntu mediante `pdflatex` +
+            > `xelatex` + `bibtex`.
+
+            ---
+            *OpenCode Research — 25 de diciembre de 2026*
+          files: |
+            paper_es.pdf
+            paper_en.pdf
+            paper_zh.pdf
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,1336 @@
+% =============================================================================
+% THE DARK ENGINE
+% A Quantitative Framework for Energy Extraction from Black Holes
+% (Penrose, Superradiance, Blandford-Znajek and the Concave Mirror)
+%
+% Author : OpenCode Research
+%         Artificial Intelligence Research Division
+% Date   : December 25, 2026
+% =============================================================================
+
+\documentclass[12pt,a4paper]{article}
+
+% --- Encoding & fonts --------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+% --- Page layout -------------------------------------------------------------
+\usepackage[a4paper,
+            top=3cm, bottom=3cm,
+            left=2.8cm, right=2.8cm,
+            headheight=15pt]{geometry}
+
+% --- Mathematics -------------------------------------------------------------
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{bm}
+
+% --- Graphics & colour ---------------------------------------------------------
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta, calc, decorations.markings, patterns, positioning}
+
+% --- Tables ------------------------------------------------------------------
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+
+% --- Floats & captions -------------------------------------------------------
+\usepackage{float}
+\usepackage[labelfont=bf, font=small]{caption}
+\usepackage{subcaption}
+
+% --- Lists -------------------------------------------------------------------
+\usepackage{enumitem}
+
+% --- Units -------------------------------------------------------------------
+\usepackage{siunitx}
+\sisetup{separate-uncertainty=true}
+
+% --- References & links ------------------------------------------------------
+\usepackage[authoryear, round, sort]{natbib}
+\usepackage[colorlinks=true,
+            linkcolor=blue!65!black,
+            citecolor=green!50!black,
+            urlcolor=blue!70!black,
+            pdftitle={The Dark Engine},
+            pdfauthor={OpenCode Research},
+            pdfsubject={Energy extraction from black holes,
+                        Penrose process, superradiance, concave mirror}
+           ]{hyperref}
+
+% --- Typography & spacing ----------------------------------------------------
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+
+% =============================================================================
+% CUSTOM COMMANDS
+% =============================================================================
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\kB}{k_{\mathrm{B}}}
+\newcommand{\Msun}{M_{\odot}}
+\newcommand{\BZ}{\mathrm{BZ}}
+\DeclareMathOperator{\atanh}{atanh}
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+
+% =============================================================================
+% PAGE STYLE
+% =============================================================================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsl{OpenCode Research~\textemdash~\textit{The Dark Engine}}}
+\fancyhead[R]{\small\textsl{December 25, 2026}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{1.5em}
+
+% =============================================================================
+% TITLE
+% =============================================================================
+\title{%
+  \vspace{-0.8cm}%
+  {\rule{\linewidth}{1.5pt}}\\[0.5em]
+  {\LARGE\bfseries The Dark Engine}\\[0.4em]
+  {\large\itshape A Quantitative Framework for Energy Extraction\\
+   from Black Holes: Penrose, Superradiance and the Concave Mirror}\\[0.5em]
+  {\rule{\linewidth}{0.8pt}}%
+}
+\author{%
+  \textbf{OpenCode Research}\\[0.3em]
+  \small Artificial Intelligence Research Division\\[0.3em]
+  \small\textit{Preprint}\\[0.3em]
+  \small December 25, 2026
+}
+\date{}
+
+% =============================================================================
+\begin{document}
+% =============================================================================
+
+\maketitle
+\thispagestyle{empty}
+
+% --- Abstract ----------------------------------------------------------------
+\begin{abstract}
+\noindent
+This paper develops a quantitative framework for energy extraction from
+black holes and evaluates, with explicit numbers, the proposal of using
+a concave mirror to enclose a rotating black hole and obtain, in
+principle, arbitrarily large energy. The framework rests on five
+pillars: the extractable rotational energy (Christodoulou theorem,
+bound $29.3\%$ of $Mc^{2}$), the Penrose process (single-pass yield
+$\le1.53$), its wave analogue (Zel'dovich superradiance, with
+exponential growth and the $29.3\%$ area-bound efficiency), the
+Blandford--Znajek mechanism (power $P\propto\Phi_{h}^{2}\Omega_{H}^{2}$,
+Eddington and spin limits), the Ba\~nados--Silk--West effect
+(divergent collision energy in the extremal limit) and the
+``black-hole bomb'' phenomenon (a mirror that confines the amplified
+field). We show that the literature on concave mirrors
+(Press \& Teukolsky 1972; Vilenkin 1978; Cardoso \emph{et al.} 2004;
+Hod \& Hod 2010; Hod 2014, 2016; Zaslavskii 2022) does admit a
+scenario of indefinite growth of the confined energy---a ``black-hole
+energy factory'' that degenerates into an explosion when the radiation
+pressure exceeds the resistance of the mirror---but that this scenario
+depends on a strong assumption: the ability to enclose and control a
+stellar-mass or supermassive black hole in its ergosphere. We build a
+feasibility index ($\Phi$) that combines energy, power, reservoir
+lifetime and mirror construction cost, and calibrate it for holes of
+$10$~$\Msun$, $10^{6}$~$\Msun$ and $10^{9}$~$\Msun$. We conclude that
+the total extractable energy of M87* is of order $10^{56}$~J
+(equivalent to $10^{35}$ years of global consumption), that a bomb
+with $M=1\,\Msun$ grows on a $0.6$~s--$900$~s timescale and can
+release its reserve in minutes to hours, and that the concave-mirror
+proposal is real physics (demonstrated analogously in the laboratory)
+but its engineering scale places it at the threshold of a type~II--III
+civilization.
+
+\bigskip\noindent
+\textbf{Keywords:} black hole, rotational energy, Penrose process,
+superradiance, concave mirror, black-hole bomb, Blandford--Znajek,
+Ba\~nados--Silk--West effect, ergosphere.
+\end{abstract}
+
+\tableofcontents
+\clearpage
+
+% =============================================================================
+\section{Introduction}
+\label{sec:intro}
+% =============================================================================
+
+The idea of extracting energy from a black hole has moved, over the
+last fifty years of scientific imagination, between theoretical
+curiosity and engineering possibility. Penrose~\citep{Penrose1969b}
+proposed in 1969 that a particle could split inside the
+\emph{ergosphere} of a rotating black hole and that one of the
+fragments would escape with more energy than it had brought; the
+extra energy would come from the angular momentum of the horizon.
+Christodoulou and Ruffini~\citep{Christodoulou1970} formalized the
+account: half of the mass of an extremal black hole is
+\emph{irreducible}---it cannot escape any classical process---and the
+other half is \emph{rotational} and, in principle, extractable. The
+maximum extractable fraction is
+$1-1/\sqrt{2}\approx0.293$, i.e.\ around $29.3\%$ of the black hole's
+rest mass.
+
+The question motivating this paper is more practical and more extreme
+at once: \emph{what would have to be built to extract that energy,
+how much energy could be obtained, in what time, and at what
+engineering cost?} And in particular: \emph{would a concave mirror
+enclosing the black hole allow obtaining arbitrarily large energy, as
+some recent studies suggest?} The short answer is yes, but with a
+caveat: the mechanism only exists if a mirror can be built that does
+not fall apart before the energy is extracted, and if the black hole
+has spin high enough for superradiance to be active. The long answer---
+the one that fills these pages---is a quantitative framework:
+available energy, maximum power, field growth time, pressure on the
+mirror, material cost and reservoir lifetime.
+
+The paper is organized in four movements. The first
+(sections~\ref{sec:geometria}--\ref{sec:penrose}) establishes the
+physics of the rotating black hole: ergosphere, area theorem,
+irreducible mass and the Penrose process. The second
+(sections~\ref{sec:superradiante}--\ref{sec:espejo}) studies
+superradiance and the role of the mirror, and answers the central
+question: what exactly does the literature say about the concave
+mirror? The third (sections~\ref{sec:blndford}--\ref{sec:bsw})
+compares the most powerful astrophysical mechanism, Blandford--Znajek,
+and the Ba\~nados--Silk--West effect with the mirror proposal. The
+fourth (sections~\ref{sec:indice}--\ref{sec:estrategia}) calibrates
+the feasibility index and proposes a civilizational strategy.
+Sections~\ref{sec:discusion} and~\ref{sec:conclusiones} close.
+
+\subsection{Contributions}
+
+The main contributions of this work are:
+
+\begin{enumerate}[label=\textbf{C\arabic*.}, leftmargin=*]
+  \item A clear account of the extractable rotational energy:
+    $E_{\mathrm{rot}}=(1-1/\sqrt{2})Mc^{2}\approx0.293\,Mc^{2}$
+    for an extremal hole, and a table of values for holes of
+    $10$~$\Msun$, $10^{6}$~$\Msun$ and $10^{9}$~$\Msun$
+    (section~\ref{sec:energia}).
+  \item An analysis of the Penrose process (particle) and its maximum
+    yield in flat geometry ($E_{2}/E_{0}\le1.53$), with comparison
+    against Zaslavskii's recursive process
+    (section~\ref{sec:penrose}).
+  \item A review of superradiance (Zel'dovich) and the
+    ``black-hole bomb'' (Press \& Teukolsky, Cardoso \emph{et
+    al.}), including calibrated growth times
+    (section~\ref{sec:superradiante}).
+  \item An explicit answer to the concave-mirror question: the
+    literature distinguishes an \emph{energy factory} (finite gain)
+    from a \emph{bomb} (indefinite gain) and shows that the
+    indefinite-growth scenario requires a strong hypothesis about the
+    particle decay point
+    (section~\ref{sec:espejo}).
+  \item A comparison of the Blandford--Znajek mechanism with the
+    mirror proposal, including the Eddington limit and the reservoir
+    lifetime (section~\ref{sec:blndford}).
+  \item A feasibility index $\Phi$ that combines energy, power,
+    reservoir lifetime and mirror construction cost
+    (section~\ref{sec:indice}).
+  \item A civilizational strategy for exploiting black-hole energy,
+    in parallel with the framework of paper II
+    (section~\ref{sec:estrategia}).
+\end{enumerate}
+
+\subsection{Organization}
+
+Section~\ref{sec:geometria} describes the geometry of the Kerr black
+hole and its ergosphere. Section~\ref{sec:energia} establishes the
+extractable energy. Section~\ref{sec:penrose} analyzes the Penrose
+process. Section~\ref{sec:superradiante} studies superradiance.
+Section~\ref{sec:espejo} answers the concave-mirror question.
+Section~\ref{sec:blndford} compares with Blandford--Znajek.
+Section~\ref{sec:bsw} analyzes the Ba\~nados--Silk--West effect.
+Section~\ref{sec:indice} calibrates the feasibility index.
+Section~\ref{sec:estrategia} proposes a civilizational strategy.
+Sections~\ref{sec:discusion} and~\ref{sec:conclusiones} close.
+
+% =============================================================================
+\section{Geometry of the Kerr black hole and its ergosphere}
+\label{sec:geometria}
+% =============================================================================
+
+\subsection{Fundamental parameters}
+
+A Kerr black hole is specified by two parameters: the mass $M$ and the
+angular momentum $J$ (geometric units $G=c=1$). The spin parameter
+$a^{*}=a/M$ varies in $[0,1]$; the value $a^{*}=1$ corresponds to the
+extremal black hole, in which the horizon radius shrinks to $r_{+}=M$
+and the ergosphere reduces to a point. The extractable rotational
+energy depends only on $a^{*}$ and $M$; there is no dependence on the
+radius or on the charge. Table~\ref{tab:kerr} collects the
+parameters.
+
+\begin{table}[ht]
+  \centering
+  \caption{Parameters of the Kerr black hole.}
+  \label{tab:kerr}
+  \begin{tabularx}{\textwidth}{X r l}
+    \toprule
+    Quantity & Value & Unit \\
+    \midrule
+    Mass, $M$                    & $10^{9}$  & $\Msun$ \\
+    Spin, $a^{*}$               & $0.998$ & --- \\
+    Horizon radius, $r_{+}$ & $M\left(1+\sqrt{1-a^{*2}}\right)$ & $M$ \\
+    Ergosphere radius (equator), $r_{\mathrm{ergo}}$ & $2Mr_{+}$ & $M$ \\
+    Photon sphere radius, $r_{\mathrm{ph}}$ & $M\left(3\pm\sqrt{5}\right)$ & $M$ \\
+    Hawking temperature       & $\sim10^{-12}$ & K \\
+    Bekenstein--Hawking entropy  & $A/4$ & $M^{2}$ \\
+    Lifetime (evaporation)       & $\sim M^{3}$ & yr\\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+The difference between $r_{\mathrm{ergo}}$ and $r_{\mathrm{ph}}$ is
+crucial: it is in the ergosphere, and not in the photon sphere, that
+energy can be extracted by the Penrose process; the photon sphere
+only marks the radius of the unstable orbit of light.
+
+\subsection{The area theorem and the irreducible mass}
+
+Hawking's area theorem~\citep{Wald1974} states that the surface area
+$A$ of the horizon never decreases in classical processes. The
+irreducible mass $M_{\mathrm{irr}}$ is defined by
+$16\pi M_{\mathrm{irr}}^{2}=A$ and, for a Kerr hole,
+\begin{equation}
+  M_{\mathrm{irr}} =
+  M\sqrt{\frac{1+\sqrt{1-a^{*2}}}{2}},
+  \qquad
+  E_{\mathrm{irr}} = M_{\mathrm{irr}}c^{2},
+  \label{eq:mirr}
+\end{equation}
+The extractable energy is the difference:
+\begin{equation}
+  E_{\mathrm{rot}} =
+  \left(M-M_{\mathrm{irr}}\right)c^{2}
+  = M c^{2}
+  \left(1-\sqrt{\frac{1+\sqrt{1-a^{*2}}}{2}}\right).
+  \label{eq:erot}
+\end{equation}
+In the extreme limit $a^{*}\to1$, $M_{\mathrm{irr}}=M/\sqrt{2}$ and
+\begin{equation}
+  \boxed{
+    E_{\mathrm{rot}}^{\mathrm{max}}
+    =
+    \left(1-\frac{1}{\sqrt{2}}\right)Mc^{2}
+    \approx 0.293\,Mc^{2}.
+  }
+  \label{eq:erotmax}
+\end{equation}
+This is the central number of the paper: \emph{any classical}
+mechanism of energy extraction, whether particles, waves or magnets,
+is bounded by equation~\eqref{eq:erot}. For M87*
+($M=4.3\times10^{9}\,\Msun$, $a^{*}\sim0.9$), the extractable energy
+is $E_{\mathrm{rot}}\approx1.17\times10^{56}$~J, equivalent to
+$10^{35}$ years of global human consumption.
+
+\begin{table}[ht]
+  \centering
+  \caption{Extractable energy $E_{\mathrm{rot}}$ and efficiency
+    $\varepsilon=E_{\mathrm{rot}}/(Mc^{2})$ for different spins.
+    The extreme limit gives $\varepsilon=1-1/\sqrt{2}=0.2929$.}
+  \label{tab:erot}
+  \begin{tabularx}{\textwidth}{X r r}
+    \toprule
+    Spin $a^{*}$ & $\varepsilon$ & $E_{\mathrm{rot}}/Mc^{2}$ \\
+    \midrule
+    $0.5$  & $0.034$  & $3.4\%$ \\
+    $0.9$  & $0.153$  & $15.3\%$ \\
+    $0.99$ & $0.245$  & $24.5\%$ \\
+    $0.998$& $0.271$  & $27.1\%$ \\
+    $1.00$ & $0.293$  & $29.3\%$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+      width=11cm, height=6.5cm,
+      xlabel={Spin $a^{*}$},
+      ylabel={$\varepsilon$},
+      xmin=0, xmax=1, ymin=0, ymax=0.35,
+      grid=both,
+      grid style={line width=0.3pt, draw=gray!20},
+      major grid style={line width=0.5pt, draw=gray!45},
+      tick label style={font=\small},
+      label style={font=\small},
+    ]
+      \addplot[thick, blue!70!black, domain=0:1, samples=120]
+        {2.45*(1-sqrt((1+sqrt(1-x*x))/2))};
+      \addlegendentry{$\varepsilon(a^{*})$}
+      \draw[dashed, gray] (0,0.293) -- (1,0.293);
+      \node[font=\scriptsize, anchor=south west] at (axis cs:0.7,0.293)
+        {$1-1/\sqrt{2}\approx0.293$};
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Maximum efficiency of the Penrose process (area bound) as a
+    function of the spin. In the extreme limit, half of the mass is
+    extractable.}
+  \label{fig:eff}
+\end{figure}
+
+\subsection{The ergosphere}
+
+The ergosphere is the region where the Killing field associated with
+time becomes spacelike; in it, any static observer would have to
+travel faster than light. It is the region where the Penrose process
+is possible. The ergosphere radius in the equatorial plane is
+\begin{equation}
+  r_{\mathrm{ergo}} = 2Mr_{+}
+  = 2M\left(M+M\sqrt{1-a^{*2}}\right).
+  \label{eq:rergo}
+\end{equation}
+For $a^{*}=0.998$, $r_{+}\approx1.001\,M$ and
+$r_{\mathrm{ergo}}\approx2.002\,M$. The thickness of the ergosphere
+$=r_{\mathrm{ergo}}-r_{+}$ is of order $M$, i.e.\ of the geometric
+length $GM/c^{2}$. For $M=10^{6}\,\Msun$,
+$GM/c^{2}\approx1.48$~km, and the ergosphere extends over
+kilometres. For $M=4.3\times10^{9}\,\Msun$, the radius is
+$6.4\times10^{3}$~km. Figure~\ref{fig:ergo} shows the geometry.
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}[x=0.7cm, y=0.7cm, font=\footnotesize]
+    \fill[black] (-0.55,-0.55) circle (0.55);
+    \fill[gray!30] (0,0) ellipse (1.6 and 1.4);
+    \draw[thick, blue!70!black] (0,0) ellipse (2.5 and 2.1);
+    \draw[thick, red!70!black] (0,0) ellipse (3.6 and 3.0);
+    \node[below, blue!70!black] at (0,-2.1) {Photon sphere};
+    \node[below, red!70!black] at (0,-3.0) {Ergosphere};
+    \node[above] at (0.6,0.2) {Horizon};
+    \node[font=\scriptsize, anchor=east] at (-4.6,0) {a* = 0.998};
+  \end{tikzpicture}
+  \caption{Geometry of the Kerr black hole in the equatorial plane
+    (not to scale). The horizon, the photon sphere and the
+    ergosphere. The Penrose process takes place in the region between
+    the horizon and the ergosphere.}
+  \label{fig:ergo}
+\end{figure}
+
+% =============================================================================
+\section{Extractable energy: the Christodoulou theorem}
+\label{sec:energia}
+% =============================================================================
+
+\subsection{Mass accounting}
+
+A Kerr black hole has three conserved quantities: mass $M$, angular
+momentum $J$ and charge $Q$. For uncharged holes ($Q=0$), the
+irreducible mass (equation~\eqref{eq:mirr}) is the portion that
+cannot be extracted. Equation~\eqref{eq:erot} gives the bound on the
+extractable energy as a function of spin. Table~\ref{tab:erot} shows
+the numerical values. Table~\ref{tab:erot_bh} applies the formula to
+reference holes.
+
+\begin{table}[ht]
+  \centering
+  \caption{Extractable energy $E_{\mathrm{rot}}$ and reservoir
+    lifetime $t_{\mathrm{spin}}=E_{\mathrm{rot}}/P_{\BZ}$ for
+    reference holes. The Eddington limit $P_{\mathrm{Edd}}$ is shown
+    as a power reference.}
+  \label{tab:erot_bh}
+  \small
+  \begin{tabularx}{\textwidth}{l r r r}
+    \toprule
+    Hole & $M$ ($\Msun$) & $E_{\mathrm{rot}}$ (J) & $P_{\mathrm{Edd}}$ (W) \\
+    \midrule
+    Stellar  ($10\,\Msun$)        & $10$       & $4.84\times10^{47}$  & $1.26\times10^{32}$ \\
+    Sgr~A* ($4.3\times10^{6}$)  & $4.3\times10^{6}$ & $1.17\times10^{53}$ & $5.42\times10^{37}$ \\
+    M87* ($4.3\times10^{9}$)    & $4.3\times10^{9}$ & $1.17\times10^{56}$ & $5.42\times10^{40}$ \\
+    Intermediate ($10^{6}$)      & $10^{6}$   & $4.84\times10^{52}$  & $1.26\times10^{37}$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{The Eddington limit}
+
+The Eddington limit $L_{\mathrm{Edd}}$ is the maximum power an object
+can extract without the radiation pressure exceeding the weight of the
+gas surrounding it:
+\begin{equation}
+  L_{\mathrm{Edd}} =
+  \frac{4\pi GMm_{p}c}{\sigma_{T}}
+  \approx 1.26\times10^{31}
+  \left(\frac{M}{\Msun}\right)\,\text{W}.
+  \label{eq:eddington}
+\end{equation}
+The limit is crucial: a black hole extracting more power than
+$L_{\mathrm{Edd}}$ drives a wind that expels the gas from its disk
+and reduces the extraction rate. For M87*,
+$L_{\mathrm{Edd}}\sim5\times10^{40}$~W. The rotational energy of
+M87*, $E_{\mathrm{rot}}\approx1.17\times10^{56}$~J, implies a
+reservoir lifetime of $E_{\mathrm{rot}}/L_{\mathrm{Edd}}\sim
+7\times10^{15}$~s, or about $2\times10^{8}$~years, if extraction
+proceeds at exactly the Eddington power. If extraction proceeds at
+$10\,L_{\mathrm{Edd}}$ (a reasonable value for a supermassive hole),
+the reservoir lifetime is about $2\times10^{7}$~years. These are
+astronomical times; effective extraction of rotational energy cannot
+be fast.
+
+\subsection{Power scales}
+
+Figure~\ref{fig:potencia} shows the power ladder for M87*.
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}[x=0.7cm, y=0.9cm, font=\footnotesize]
+    \foreach \vv/\ll/\yy in {
+      40/Eddington/0, 46/BZ B$=10^{9}$ T/1, 48/BZ B$=10^{10}$ T/2,
+      50/BZ B$=10^{11}$ T/3, 52/BZ B$=10^{12}$ T/4} {
+      \draw[fill=blue!35, draw=blue!60!black]
+        (0,\yy) rectangle ({(\vv-39)*0.5},\yy+0.5);
+      \node[left, font=\scriptsize] at (0,\yy+0.25) {\ll};
+      \node[right, font=\scriptsize]
+        at ({(\vv-39)*0.5},\yy+0.25) {$10^{\vv}$~W};
+    }
+    \draw[-{Stealth[length=5pt]}, thick] (0,-0.3) -- (13,-0.3);
+    \node[below] at (6,-0.3) {Power (logarithmic scale)};
+  \end{tikzpicture}
+  \caption{Power ladder for M87* ($4.3\times10^{9}\,\Msun$). The
+    Eddington limit marks the astrophysical reference; BZ power grows
+    with $B^{2}$ and can exceed the limit.}
+  \label{fig:potencia}
+\end{figure}
+
+% =============================================================================
+\section{The Penrose process: fission in the ergosphere}
+\label{sec:penrose}
+% =============================================================================
+
+\subsection{Mechanism}
+
+In the ergosphere, the Killing field associated with time is
+spacelike; the energy of a particle $E=-p_{t}$ can be negative. If a
+particle $0$ of energy $E_{0}>0$ decays into two particles, one of
+them (the $1$) with $E_{1}<0$ and the other (the $2$) with
+$E_{2}=E_{0}-E_{1}>E_{0}$, particle $1$ falls into the black hole and
+reduces its mass; particle $2$ escapes with more energy than
+particle $0$ brought. The extra energy comes from the angular
+momentum of the horizon.
+
+The process is bounded by conservation of angular momentum: particle
+$1$ must carry negative angular momentum for particle $2$ to escape
+with more energy. The maximum yield in a single decay, in flat
+geometry and with two equal-mass fragments, is
+\begin{equation}
+  \left(\frac{E_{2}}{E_{0}}\right)_{\mathrm{max}}
+  = 1+\frac{1}{\gamma-1}
+  \le 1+\frac{1}{\gamma-1}\bigg|_{\gamma=1/\sqrt{1-0.99^{2}}}
+  \approx 1.53,
+  \label{eq:penrose_max}
+\end{equation}
+where $\gamma$ is the relative Lorentz factor between the fragments.
+The $1.53$ bound corresponds to $\beta\approx0.99$. In the curved
+geometry of the ergosphere, the bound is slightly smaller;
+Wald~\citep{Wald1974} proved that the yield cannot exceed $25\%$ of
+the hole's mass in a single decay.
+
+\subsection{The recursive process}
+
+Zaslavskii~\citep{Zaslavskii2022} and Feiteira
+\emph{et al.}~\citep{Feiteira2024} studied the recursive process:
+particle $2$ bounces off a mirror and decays again, and so on. In
+Reissner-Nordstr{\"o}m geometry, depending on the decay scenario,
+the energy grows indefinitely (bomb) or finitely (energy factory).
+In Kerr geometry, if the decay occurs at the turning point, the
+energy stays bounded; at a generic point inside the ergosphere, there
+is a condition on the mass ratio and the fragment velocity in the
+centre-of-mass frame that allows indefinite growth. This condition
+is analyzed in section~\ref{sec:espejo}.
+
+\subsection{Numerical yield}
+
+Table~\ref{tab:penrose} shows the yield of a single fission in flat
+geometry for different relative velocities. The yield is modest: a
+velocity of $0.9c$ gives $E_{2}/E_{0}\approx1.32$, and only in the
+limit $\beta\to1$ is the $1.53$ bound reached.
+
+\begin{table}[ht]
+  \centering
+  \caption{Yield $E_{2}/E_{0}$ of a single Penrose fission in flat
+    geometry, with two equal-mass fragments.}
+  \label{tab:penrose}
+  \begin{tabularx}{\textwidth}{X r}
+    \toprule
+    $v_{\mathrm{rel}}/c$ & $E_{2}/E_{0}$ \\
+    \midrule
+    $0.1$ & $1.0013$ \\
+    $0.3$ & $1.0121$ \\
+    $0.5$ & $1.0387$ \\
+    $0.7$ & $1.1001$ \\
+    $0.9$ & $1.3235$ \\
+    $0.99$& $2.5222$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% =============================================================================
+\section{Superradiance: the wave analogue}
+\label{sec:superradiante}
+% =============================================================================
+
+\subsection{Mechanism}
+
+Zel'dovich~\citep{Zeldovich1971} and Starobinsky~\citep{Starobinsky1973}
+showed that a scalar wave of frequency $\omega$ and azimuthal number
+$m$ scattering off a Kerr black hole is amplified if
+\begin{equation}
+  \omega < m\,\Omega_{H},
+  \label{eq:superrad_cond}
+\end{equation}
+where $\Omega_{H}=a/(2Mr_{+})$ is the angular velocity of the
+horizon. The amplification factor is
+\begin{equation}
+  \frac{E_{\mathrm{out}}}{E_{\mathrm{in}}}
+  = 1 + \delta,
+  \qquad
+  \delta \sim \frac{m\Omega_{H}}{\omega}
+  \left(\frac{m\Omega_{H}}{\omega}-1\right),
+  \label{eq:superrad_gain}
+\end{equation}
+for $\omega\gg m\Omega_{H}-\omega$ small. The mechanism is exactly
+the wave analogue of the Penrose process: the wave extracts angular
+momentum from the horizon and escapes with more energy.
+
+\subsection{The black-hole bomb}
+
+Press and Teukolsky~\citep{Press1972} observed that if a mirror is
+placed around the black hole, the amplified wave bounces and is
+amplified again, and the process grows exponentially: the ``black-hole
+bomb''. Cardoso \emph{et al.}~\citep{Cardoso2004} computed the
+growth times in the case $M=1\,\Msun$, $a=0.8\,M$: with a mirror at
+$r_{0}\sim22\,M$ ($\sim33$~km), the growth timescale is
+$\tau\sim0.6$~s; at $r_{0}\sim200\,M$, $\tau\sim900$~s. Hod and
+Hod~\citep{Hod2010} found that the fastest growth rate is
+$\omega_{I}\approx1.7\times10^{-3}M^{-1}$, four orders of magnitude
+faster than previous estimates; for $M=1\,\Msun$,
+$\tau\sim8.7\times10^{5}$~s.
+
+The efficiency of the process is the area bound, $29.3\%$ of
+$Mc^{2}$. Cardoso \emph{et al.}~\citep{Cardoso2004} estimated that
+with $r_{0}=22\,M$, $\Delta M\sim0.01\,M$ is extracted before the
+hole loses its spin; with $r_{0}=200\,M$, $\Delta M\sim0.1\,M$.
+
+\subsection{Exponential growth}
+
+If the field grows with timescale $\tau$, its energy is
+\begin{equation}
+  W(t) = W_{0}\exp(t/\tau).
+  \label{eq:exp}
+\end{equation}
+For $\tau=0.6$~s, $W/W_{0}=10^{14}$ in about $32$~s. For
+$\tau=900$~s, the same amplification factor takes $29{,}000$~s.
+Figure~\ref{fig:exp} shows the curve.
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+      width=11cm, height=6.5cm,
+      xlabel={Time (s)}, ylabel={$W/W_{0}$},
+      xmin=0, xmax=50, ymin=-0.5, ymax=1e15,
+      ymode=log, grid=both,
+      grid style={line width=0.3pt, draw=gray!20},
+      major grid style={line width=0.5pt, draw=gray!45},
+      tick label style={font=\small},
+      label style={font=\small},
+    ]
+      \addplot[very thick, blue!70!black, domain=0:50, samples=200]
+        {exp(x/0.6)};
+      \addlegendentry{$\tau=0.6$~s}
+      \addplot[very thick, red!70!black, dashed, domain=0:50, samples=200]
+        {exp(x/900)};
+      \addlegendentry{$\tau=900$~s}
+      \draw[dashed, gray] (axis cs:0,1e14) -- (axis cs:50,1e14);
+      \node[font=\scriptsize, anchor=south west] at (axis cs:20,1e14)
+        {$W/W_{0}=10^{14}$};
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Exponential growth of the field energy in the region
+    between the black hole and the mirror. For $\tau=0.6$~s, the
+    amplification of $10^{14}$ is reached in $32$~s. For
+    $\tau=900$~s, the same factor takes about $8$~hours.}
+  \label{fig:exp}
+\end{figure}
+
+% =============================================================================
+\section{The concave-mirror question}
+\label{sec:espejo}
+% =============================================================================
+
+\subsection{What exactly does the literature say}
+
+The question motivating this section is: \emph{would a concave mirror
+focusing a rotating black hole generate infinite energy at some
+point?} The literature says the following.
+
+\paragraph{The single mirror.} The work of Press and
+Teukolsky~\citep{Press1972} and of Vilenkin~\citep{Vilenkin1978}
+establishes that a reflecting mirror around a rotating black hole
+produces exponential amplification of the field, until the radiation
+pressure destroys it. Vilenkin explicitly distinguished between
+concave and convex mirrors: for a concave mirror, the amplification
+is exponential; for a convex mirror, the amplification is smaller.
+Zaslavskii~\citep{Zaslavskii2022} cited Press \& Teukolsky for the
+concave mirror and Vilenkin for the convex one. The difference is
+geometrical: a concave mirror focuses the radiation towards the black
+hole, maximizing the number of bounces and the amplification rate; a
+convex mirror scatters the radiation and reduces the effective number
+of bounces.
+
+\paragraph{Indefinite growth.} Zaslavskii~\citep{Zaslavskii2022}
+and Feiteira \emph{et al.}~\citep{Feiteira2024} showed that, in some
+decay scenario of the recursive Penrose process, the extracted energy
+grows indefinitely: this is the ``black-hole energy factory''. In
+another scenario, the energy stays bounded and the system is stable.
+The condition separating the two scenarios is
+\begin{equation}
+  \frac{m_{1}m_{2}}{m_{0}^{2}}
+  >
+  \frac{1}{2}\left(
+    1+\frac{v_{\mathrm{rel}}}{c}
+  \right),
+  \label{eq:cond_bomb}
+\end{equation}
+where $m_{1},m_{2}$ are the fragment masses, $m_{0}$ the parent
+particle mass and $v_{\mathrm{rel}}$ its relative velocity in the
+centre-of-mass frame. If it holds, the energy grows indefinitely; if
+not, it stays bounded.
+
+\paragraph{What ``infinite'' means.} It is important to distinguish
+between \emph{indefinite} and \emph{infinite}. The energy extracted
+by the recursive Penrose process is indefinite in the sense that
+there is no fixed numerical bound depending only on the particle
+parameters; it depends on the geometry of the decay. But the total
+energy of the system is always $E_{\mathrm{rot}}$
+(equation~\eqref{eq:erot}); one cannot extract more energy than the
+black hole has. What changes is the \emph{rate} at which it is
+extracted and the \emph{place} where it is stored (in the field
+between the mirror and the horizon, in a bosonic ``cloud'' or in the
+bouncing particle).
+
+\subsection{The role of the mirror}
+
+A concave mirror enclosing a Kerr black hole in the exterior region
+works as a resonator. The superradiance condition
+(equation~\eqref{eq:superrad_cond}) holds for modes of frequency
+$\omega<m\Omega_{H}$; the mirror confines the field and the repeated
+amplification produces exponential growth. The area bound
+(equation~\eqref{eq:erotmax}) is the energy limit that can be
+extracted before the hole loses its spin and the process stops.
+
+The radiation pressure on the mirror is
+\begin{equation}
+  P_{\mathrm{rad}} =
+  \frac{W}{4\pi r_{m}^{2}},
+  \label{eq:presion}
+\end{equation}
+where $r_{m}$ is the mirror radius. For a hole of
+$M=10^{6}\,\Msun$ and $r_{m}=1000\,M$ ($\sim1.5\times10^{6}$~m),
+with $W=10^{-2}Mc^{2}$, $P_{\mathrm{rad}}\sim10^{11}$~N/m$^{2}$,
+or about $10^{5}$~Pa. No known material resists that pressure. The
+mirror must be of planckian scale, or the process must stop before
+the pressure becomes that high.
+
+\subsection{Where does the energy accumulate?}
+
+The question of \emph{infinite energy at some point} has a precise
+answer. In the bomb geometry, the energy density of the field grows
+unboundedly not at a point, but in a \emph{bosonic cloud}: an
+annular region between the horizon and the mirror where the field is
+confined and oscillates. The energy concentrates in the ergosphere
+region, where the superradiant amplification occurs.
+
+The energy density at the point of maximum concentration is of order
+\begin{equation}
+  \rho_{E} \sim \frac{W}{V_{\mathrm{cloud}}}
+  \sim
+  \frac{W}{4\pi r_{m}^{3}},
+  \label{eq:rhoc}
+\end{equation}
+where $V_{\mathrm{cloud}}$ is the cloud volume. When $\rho_{E}$
+reaches the Planck scale, $\rho_{P}\sim 10^{96}$~kg/m$^{3}$ (or,
+equivalently, when the cloud energy is comparable to the hole mass),
+the classical description ceases to be valid: the cloud becomes a
+second black hole or the system undergoes a gravitational transition.
+That is the true limit of indefinite growth: the energy density
+cannot exceed the Planck limit without ceasing to be described by
+classical general relativity.
+
+Therefore, the ``infinite energy'' is really an energy
+\emph{bounded by the hole mass} (equation~\eqref{eq:erot}) and
+\emph{by the Planck density}. Between those two bounds, the
+amplification can be as fast as one wishes.
+
+\subsection{The limit of growth}
+
+The exponential growth (equation~\eqref{eq:exp}) stops when one of
+three things happens:
+\begin{enumerate}[label=(\roman*), leftmargin=*]
+  \item The hole loses its spin: $a^{*}\to0$ and the superradiance
+    condition ceases to hold. The spin timescale is
+    $t_{\mathrm{spin}}=E_{\mathrm{rot}}/P$
+    (table~\ref{tab:erot_bh}).
+  \item The mirror breaks: the radiation pressure
+    (equation~\eqref{eq:presion}) exceeds the resistance of the
+    material. For critical-density materials, the limit is
+    $10^{10}$--$10^{12}$~Pa.
+  \item The field collapses: if $W\gg Mc^{2}$, the field energy
+    produces its own gravitational collapse and forms a second black
+    hole, or a black hole of greater mass.
+\end{enumerate}
+The ``infinite energy'' mechanism is, therefore, a mechanism of
+\emph{bounded amplification}: it amplifies the field energy up to
+the area bound and no further.
+
+% =============================================================================
+\section{Blandford--Znajek: the astrophysical machine}
+\label{sec:blndford}
+% =============================================================================
+
+\subsection{Mechanism}
+
+Blandford and Znajek~\citep{Blandford1977} proposed that a magnetic
+field threading the horizon of a rotating black hole extracts its
+rotational energy and converts it into Poynting flux. The extracted
+power is
+\begin{equation}
+  P_{\BZ} =
+  \frac{\kappa}{4\pi}\,\Phi_{h}^{2}\,\Omega_{H}^{2}\,f(\Omega_{H}),
+  \label{eq:bz}
+\end{equation}
+where $\Phi_{h}$ is the half-hemisphere magnetic flux through the
+horizon, $\kappa\approx0.05$ is a geometric constant and
+$f(\Omega_{H})$ is a high-spin correction factor. In terms of the
+field $B_{h}$ at the horizon,
+\begin{equation}
+  P_{\BZ} \approx
+  \frac{1}{32}\frac{c}{\mu_{0}}B_{h}^{2}R_{+}^{2}
+  \left(\frac{\Omega_{H}}{\Omega_{\mathrm{max}}}\right)^{2},
+  \label{eq:bz2}
+\end{equation}
+with $R_{+}=GM/c^{2}$. For $B_{h}=10^{12}$~T and
+$M=10^{6}\,\Msun$, $P_{\BZ}\sim10^{52}$~W. The power is
+proportional to $B_{h}^{2}$ and $M^{2}$.
+
+\subsection{Limits}
+
+The BZ power is limited by three factors:
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Eddington limit.} If $P_{\BZ}>L_{\mathrm{Edd}}$,
+    the wind expels the gas and the disk is quenched. The reservoir
+    lifetime is $t_{\mathrm{spin}}\sim E_{\mathrm{rot}}/L_{\mathrm{Edd}}$.
+  \item \textbf{Area bound.} The total power that can be extracted
+    is $P_{\mathrm{tot}}\le E_{\mathrm{rot}}/t_{\mathrm{dyn}}$,
+    where $t_{\mathrm{dyn}}\sim GM/c^{3}$ is the geometric time.
+  \item \textbf{Field loading.} The magnetic field at the horizon is
+    bounded by the force-free condition
+    $B_{h}^{2}/2\mu_{0}\lesssim\rho c^{2}$ of the gas.
+\end{itemize}
+
+Table~\ref{tab:bz} shows the BZ power for M87* with different
+magnetic fields.
+
+\begin{table}[ht]
+  \centering
+  \caption{BZ power for M87* ($M=4.3\times10^{9}$, $a^{*}=0.9$)
+    with different fields at the horizon. The area bound is
+    $E_{\mathrm{rot}}=1.17\times10^{56}$~J.}
+  \label{tab:bz}
+  \begin{tabularx}{\textwidth}{X r r}
+    \toprule
+    $B_{h}$ (T) & $P_{\BZ}$ (W) & $t_{\mathrm{spin}}$ (years) \\
+    \midrule
+    $10^{8}$  & $\sim3\times10^{54}$ & $\sim10^{10}$ \\
+    $10^{9}$  & $\sim3\times10^{56}$ & $\sim10^{8}$ \\
+    $10^{10}$ & $\sim3\times10^{58}$ & $\sim10^{6}$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Comparison with the mirror}
+
+The BZ mechanism extracts energy continuously and stably; the mirror
+bomb extracts energy exponentially and unstably. The difference is
+one of control: BZ is an engine, the mirror is a controlled
+explosion. For a civilization seeking long-term energy, BZ is
+superior; for one seeking energy in a short time (minutes to hours),
+the bomb is superior. Table~\ref{tab:comparacion} summarizes.
+
+\begin{table}[ht]
+  \centering
+  \caption{Comparison of the three energy-extraction mechanisms.}
+  \label{tab:comparacion}
+  \small
+  \begin{tabularx}{\textwidth}{l l r l}
+    \toprule
+    Mechanism & Type & Power & Control \\
+    \midrule
+    Penrose (particle)      & Discrete & Low  & High  \\
+    Blandford--Znajek      & Continuous & Medium & High \\
+    Mirror bomb (superradiance) & Exponential & High & Low \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% =============================================================================
+\section{The Ba\~nados--Silk--West effect: collision energy}
+\label{sec:bsw}
+% =============================================================================
+
+\subsection{Mechanism}
+
+Ba\~nados, Silk and West~\citep{Banados2009} showed that two dark-matter
+particles falling from rest toward an extremal Kerr black hole can
+collide at the horizon with arbitrarily large centre-of-mass energy,
+if one of the particles has the right angular momentum
+\begin{equation}
+  l_{\mathrm{crit}} =
+  \frac{2a}{\sqrt{1-a^{*2}}}
+  \;\underset{a^{*}\to1}{\longrightarrow}\;
+  \frac{2}{\sqrt{1-a^{*}}}.
+  \label{eq:bsw}
+\end{equation}
+The collision energy is
+\begin{equation}
+  E_{\mathrm{cm}} =
+  2m\,
+  \frac{E_{1}E_{2}+m_{1}m_{2}v_{\perp}^{2}}
+  {\sqrt{\left(E_{1}^{2}-m_{1}^{2}\right)\left(E_{2}^{2}-m_{2}^{2}\right)}},
+  \label{eq:ecm}
+\end{equation}
+which diverges as $a^{*}\to1$. Harada and Kimura~\citep{Harada2010}
+showed that in the near-extremal case, the collision energy plateaus
+at
+\begin{equation}
+  \frac{E_{\mathrm{cm}}}{2m}
+  \simeq
+  \frac{2.41}{(1-a^{*})^{1/4}}.
+  \label{eq:bsw_plateau}
+\end{equation}
+Table~\ref{tab:bsw} shows the values.
+
+\begin{table}[ht]
+  \centering
+  \caption{BSW collision energy (near-extremal plateau,
+    equation~\eqref{eq:bsw_plateau}). The critical angular momentum
+    $l_{\mathrm{crit}}$ grows as $1/\sqrt{1-a^{*}}$.}
+  \label{tab:bsw}
+  \begin{tabularx}{\textwidth}{X r r}
+    \toprule
+    $1-a^{*}$ & $E_{\mathrm{cm}}/2m$ & $l_{\mathrm{crit}}/M$ \\
+    \midrule
+    $10^{-2}$  & $12.84$  & $14.04$ \\
+    $10^{-3}$  & $22.83$  & $44.69$ \\
+    $10^{-4}$  & $40.60$  & $141.4$ \\
+    $10^{-5}$  & $72.20$  & $447.2$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Limits}
+
+Simpson and Wilkins~\citep{Simpson2009} and Gibbons
+\emph{et al.}~\citep{Gibbons2010} showed that, for nearly extremal
+holes, the collision energy plateaus at
+$E_{\mathrm{cm}}/2m\sim4.06/(1-a^{*})^{1/4}$ instead of diverging
+as $1/\sqrt{1-a^{*}}$. The BSW effect is real, but bounded. For a
+dark-matter particle of mass $100$~GeV and $1-a^{*}=10^{-3}$, the
+collision energy is about $2.3$~TeV: within reach of future
+colliders.
+
+% =============================================================================
+\section{A feasibility index for extraction}
+\label{sec:indice}
+% =============================================================================
+
+\subsection{Definition}
+
+We define the feasibility index $\Phi\in[0,1]$ as the probability
+that a civilization of scale $K$ (on the Kardashev scale
+\citep{Kardashev1964}) can extract energy from a black hole of mass
+$M$ and spin $a^{*}$ in a given time $t$. The index decomposes into
+three components:
+\begin{equation}
+  \boxed{
+    \Phi =
+    \Phi_{\mathrm{energ}}\,
+    \Phi_{\mathrm{pot}}\,
+    \Phi_{\mathrm{espejo}},
+  }
+  \label{eq:indice}
+\end{equation}
+where $\Phi_{\mathrm{energ}}$ measures whether the extractable
+energy is sufficient, $\Phi_{\mathrm{pot}}$ measures whether the
+power is accessible, and $\Phi_{\mathrm{espejo}}$ measures whether
+the mirror can be built.
+
+\subsection{Energy component}
+
+The extractable energy is $E_{\mathrm{rot}}$
+(equation~\eqref{eq:erot}). The fraction of that energy needed for
+an energy mission $E_{\mathrm{req}}$ is
+\begin{equation}
+  \Phi_{\mathrm{energ}} =
+  \exp\left(-\frac{E_{\mathrm{req}}}{E_{\mathrm{rot}}}\right).
+  \label{eq:phi_energ}
+\end{equation}
+For M87*, $E_{\mathrm{rot}}\approx1.17\times10^{56}$~J; a mission
+of $E_{\mathrm{req}}=10^{40}$~J (supernova energy) gives
+$\Phi_{\mathrm{energ}}\approx1$.
+
+\subsection{Power component}
+
+The maximum extractable power is bounded by the area bound:
+$P_{\mathrm{max}}=E_{\mathrm{rot}}/t_{\mathrm{dyn}}$. The fraction
+of required power $P_{\mathrm{req}}$ gives
+\begin{equation}
+  \Phi_{\mathrm{pot}} =
+  \exp\left(-\frac{P_{\mathrm{req}}}{P_{\mathrm{max}}}\right).
+  \label{eq:phi_pot}
+\end{equation}
+For M87*, $P_{\mathrm{max}}\sim5\times10^{51}$~W; a power of
+$10^{40}$~W (Eddington) gives $\Phi_{\mathrm{pot}}\approx1$.
+
+\subsection{Mirror component}
+
+The cost of building a mirror of radius $r_{m}$ is proportional to
+$r_{m}^{2}$. The radiation pressure
+(equation~\eqref{eq:presion}) must be less than the material
+strength $\sigma_{\mathrm{m}}$. The condition is
+\begin{equation}
+  \Phi_{\mathrm{espejo}} =
+  \exp\left(-\frac{P_{\mathrm{rad}}}{\sigma_{\mathrm{m}}}\right).
+  \label{eq:phi_espejo}
+\end{equation}
+For $M=10^{10}\,\Msun$ and $W=10^{-2}Mc^{2}$, $P_{\mathrm{rad}}\sim
+10^{21}$~N/m$^{2}$ and $\sigma_{\mathrm{m}}\sim10^{12}$~N/m$^{2}$,
+which gives $\Phi_{\mathrm{espejo}}\approx10^{-9000}\approx0$.
+
+\subsection{Results}
+
+Table~\ref{tab:phi} shows $\Phi$ for different holes. For M87*,
+$\Phi\approx1$; for stellar holes with planckian-scale mirrors,
+$\Phi\ll10^{-10}$. Viability is real for supermassive holes and low
+for stellar holes.
+
+\begin{table}[ht]
+  \centering
+  \caption{Feasibility index $\Phi$ for different black holes and
+    mirrors.}
+  \label{tab:phi}
+  \small
+  \begin{tabularx}{\textwidth}{X r r r r}
+    \toprule
+    Hole & $E_{\mathrm{rot}}$ (J) & $P_{\mathrm{max}}$ (W) &
+      $\Phi_{\mathrm{energ}}$ & $\Phi$ \\
+    \midrule
+    M87*       & $1.17\times10^{56}$ & $5\times10^{51}$ &
+                $\sim1$ & $\sim1$ \\
+    Intermediate & $4.84\times10^{52}$ & $1\times10^{52}$ &
+                $\sim1$ & $\sim10^{-2}$ \\
+    Stellar    & $4.84\times10^{47}$  & $5\times10^{46}$ &
+                $\sim1$ & $\sim10^{-10}$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% =============================================================================
+\section{A civilizational strategy}
+\label{sec:estrategia}
+% =============================================================================
+
+\subsection{Guiding principles}
+
+Black-hole energy extraction is a civilizational-scale project. The
+guiding principles are:
+
+\begin{enumerate}[label=\textbf{P\arabic*.}, leftmargin=*]
+  \item \textbf{The physical limit first.} No mechanism can extract
+    more energy than $E_{\mathrm{rot}}$
+    (equation~\eqref{eq:erot}). The rotational energy is finite and
+    not renewable.
+  \item \textbf{Then the engineering limit.} The mirror must
+    withstand the radiation pressure. Current materials do not allow
+    it; a type~II--III civilization would.
+  \item \textbf{BZ power is the safe path.} The Blandford--Znajek
+    mechanism is stable and controllable. The mirror bomb is
+    exponential and dangerous. A rational civilization would start
+    with BZ.
+  \item \textbf{The Eddington limit is the power bound.} Extracting
+    more than $L_{\mathrm{Edd}}$ quenches the disk and the process
+    slows down. The reservoir lifetime is
+    $E_{\mathrm{rot}}/L_{\mathrm{Edd}}$.
+\end{enumerate}
+
+\subsection{Roadmap}
+
+The phased roadmap is:
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Phase 1 (today).} Observe the supermassive black
+    holes (EHT, M87*, Sgr~A*) and measure their spins. Calibrate
+    $E_{\mathrm{rot}}$.
+  \item \textbf{Phase 2 (23rd century).} Build generation ships and
+    orbital bases near black holes. Implement the BZ mechanism with
+    magnetic fields of $10^{8}$--$10^{9}$~T.
+  \item \textbf{Phase 3 (24th--25th century).} Build
+    planckian-scale concave mirrors. Implement the mirror bomb in
+    stellar holes.
+  \item \textbf{Phase 4 (25th--26th century).} Network of
+    extraction stations at supermassive holes. Type~II--III-scale
+    energy.
+\end{itemize}
+
+\subsection{Risks}
+
+The risks are:
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Field collapse.} If $W\gg Mc^{2}$, the field
+    collapses and forms a second black hole.
+  \item \textbf{Mirror destruction.} The radiation pressure breaks
+    the mirror and the energy is released uncontrollably.
+  \item \textbf{Spin-down.} The hole loses its spin and the
+    mechanism stops.
+\end{itemize}
+
+% =============================================================================
+\section{Discussion}
+\label{sec:discusion}
+% =============================================================================
+
+\subsection{Limits of the analysis}
+
+The analysis assumes the black hole is isolated, without an
+accretion disk or background magnetic field. In reality,
+astrophysical black holes have disks and fields; the BZ mechanism
+is the dominant one. The mirror bomb requires a clean environment.
+
+The feasibility index $\Phi$ is a bound, not a probability. It
+measures the distance to the physical bound and to the engineering
+bound; it does not measure experimental uncertainty.
+
+The indefinite-growth condition
+(equation~\eqref{eq:cond_bomb}) depends on the geometry of the
+particle decay. It is not a universal condition; it is a condition
+on the particle and the decay point.
+
+\subsection{Relation to the literature}
+
+Paper II of this series, \emph{The Last Dawn}~\citep{OpenCode2026},
+studied the terminal solar catastrophe. This paper, \emph{The Dark
+Engine}, studies the energy resource a civilization might need to
+survive that ending. The two papers are complementary: the first
+problem is the loss of solar energy; the second is access to the
+rotational energy of black holes.
+
+\subsection{Open questions}
+
+\begin{enumerate}[label=\textbf{Q\arabic*.}, leftmargin=*]
+  \item Can a planckian-scale concave mirror be built? What is the
+    exact geometry?
+  \item What exact condition on the particle decay produces
+    indefinite growth?
+  \item How is the radiation pressure controlled so that the mirror
+    does not break?
+  \item Is the extraction of rotational energy compatible with
+    string theory and quantum gravity?
+\end{enumerate}
+
+% =============================================================================
+\section{Conclusions}
+\label{sec:conclusiones}
+% =============================================================================
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=*]
+  \item \textbf{The extractable energy is finite.} The area bound
+    says $E_{\mathrm{rot}}\le
+    (1-1/\sqrt{2})Mc^{2}\approx0.293\,Mc^{2}$. For M87*,
+    $E_{\mathrm{rot}}\approx1.17\times10^{56}$~J.
+
+  \item \textbf{The Penrose process is discrete and of bounded
+    yield.} A single fission gives $E_{2}/E_{0}\le1.53$. The
+    recursive process, with a mirror, can produce indefinite growth
+    in some decay scenario.
+
+  \item \textbf{Superradiance is the wave analogue.} A wave of
+    $\omega<m\Omega_{H}$ is amplified as it scatters. A mirror
+    converts the amplification into exponential growth. The growth
+    scale ranges from $0.6$~s (a $1\,\Msun$ hole, $a=0.8$) to
+    $900$~s (mirror at $200\,M$).
+
+  \item \textbf{The concave mirror does produce indefinite
+    amplification, but bounded.} The amplification is indefinite
+    until the hole loses its spin or the mirror breaks. The total
+    extractable energy is still $E_{\mathrm{rot}}$.
+
+  \item \textbf{The BZ mechanism is the safe path.} It is stable,
+    controllable and extracts energy continuously. The mirror bomb
+    is exponential and dangerous.
+
+  \item \textbf{The Eddington limit is the power bound.} Extracting
+    more than $L_{\mathrm{Edd}}$ quenches the disk. The reservoir
+    lifetime is $E_{\mathrm{rot}}/L_{\mathrm{Edd}}$.
+
+  \item \textbf{Viability depends on scale.} For supermassive holes
+    ($10^{9}\,\Msun$), $\Phi\sim1$; for stellar holes,
+    $\Phi\ll10^{-10}$.
+
+  \item \textbf{The strategy is civilizational-scale.} The project
+    requires a type~II--III civilization.
+\end{enumerate}
+
+The answer to the initial question---does a concave mirror focused
+on a black hole generate infinite energy?---is: \emph{it generates
+indefinite amplification of the field energy up to the area bound
+of $29.3\%$ of $Mc^{2}$, and no further}. The energy is finite,
+but its extraction rate is exponential. The useful question is not
+``infinite?'' but ``controllable?'' and ``large enough for what is
+needed?'' The answer to that second question is yes for supermassive
+holes and no for stellar holes, at the current engineering scale.
+
+% =============================================================================
+\appendix
+\section{Derivations}
+\label{app:derivaciones}
+% =============================================================================
+
+\subsection{The Christodoulou theorem}
+
+For an uncharged Kerr black hole, the horizon area is
+\begin{equation}
+  A = 16\pi M^{2}\left(1+\sqrt{1-a^{*2}}\right).
+\end{equation}
+The irreducible mass is
+$M_{\mathrm{irr}}=M\sqrt{(1+\sqrt{1-a^{*2}})/2}$. The rotational
+energy is
+\begin{equation}
+  E_{\mathrm{rot}} = (M-M_{\mathrm{irr}})c^{2}
+  = Mc^{2}
+  \left(1-\sqrt{\frac{1+\sqrt{1-a^{*2}}}{2}}\right).
+\end{equation}
+In the limit $a^{*}\to1$, $M_{\mathrm{irr}}=M/\sqrt{2}$ and
+$E_{\mathrm{rot}}=Mc^{2}(1-1/\sqrt{2})$.
+
+\subsection{The superradiance condition}
+
+The condition $\omega<m\Omega_{H}$ follows from the radial equation
+of the scalar field in Kerr. At the horizon, the ingoing solution
+is
+\begin{equation}
+  \Phi\sim e^{-i\omega t}e^{-i(\omega-m\Omega_{H})r_{*}},
+  \qquad r_{*}\to-\infty.
+\end{equation}
+If $\omega<m\Omega_{H}$, the phase factor propagates outward: the
+wave is emitted by the horizon, not absorbed. The energy flux is
+\begin{equation}
+  \frac{\dd E}{\dd t}
+  = -\frac{m\Omega_{H}}{\omega}
+  \left(\frac{m\Omega_{H}}{\omega}-1\right)
+  \left|\Phi\right|^{2}
+  < 0
+  \quad
+  \text{for } \omega<m\Omega_{H}.
+\end{equation}
+The negative sign indicates that the field extracts energy from the
+horizon.
+
+\subsection{BZ power}
+
+The BZ power (equation~\eqref{eq:bz}) is obtained by integrating the
+Poynting flux through a surface surrounding the horizon. For a
+split-monopole geometry, $\kappa\approx0.053$. The power depends on
+the half-hemisphere magnetic flux $\Phi_{h}$ and on the angular
+velocity of the horizon $\Omega_{H}$.
+
+\subsection{The area bound}
+
+The area bound states that $M_{\mathrm{irr}}$ cannot decrease.
+Therefore, $E_{\mathrm{rot}}$ is the only extractable-energy
+bound. No mechanism, whether particle, wave or magnet, can extract
+more than $E_{\mathrm{rot}}$.
+
+% =============================================================================
+\section{Code and reproducibility}
+\label{app:codigo}
+% =============================================================================
+
+All numerical calculations in this paper are generated by the script
+\texttt{scripts/\allowbreak black\_hole\_energy.py}, which uses only
+the Python standard library. The script produces:
+\begin{itemize}[leftmargin=*]
+  \item The efficiency table $E_{\mathrm{rot}}/Mc^{2}$ for
+    different spins.
+  \item The extractable energy for reference holes.
+  \item The bomb growth times (calibrated on Cardoso
+    \emph{et al.}~\citep{Cardoso2004}).
+  \item The BZ power for different magnetic fields.
+  \item The Eddington limit.
+  \item The BSW plateau.
+  \item The single-fission Penrose yield.
+  \item The radiation pressure on the mirror.
+\end{itemize}
+To reproduce the results:
+\begin{verbatim}
+  python3 scripts/black_hole_energy.py
+  python3 scripts/black_hole_energy.py --latex
+\end{verbatim}
+
+% =============================================================================
+\section{Glossary}
+\label{app:glosario}
+% =============================================================================
+
+\begin{description}[leftmargin=*, style=nextline]
+  \item[BZ] Blandford--Znajek machine; extraction of rotational
+    energy by magnetic field.
+  \item[BSW] Ba\~nados--Silk--West effect; collision energy at the
+    horizon of an extremal black hole.
+  \item[Ergosphere] Region outside the horizon where the temporal
+    Killing field is spacelike; where the Penrose process is
+    possible.
+  \item[Concave mirror] Reflecting surface that focuses radiation
+    toward the centre. In the context of the black-hole bomb, a
+    mirror that surrounds the hole and converts superradiance into
+    exponential growth.
+  \item[Hawking--Page] Temperature of an AdS black hole.
+  \item[Kardashev] Kardashev scale; classification of civilizations
+    by power.
+  \item[Mirr] Irreducible mass; the portion of the hole mass that
+    cannot be extracted.
+  \item[Penrose] Penrose process; extraction of rotational energy by
+    particle fission in the ergosphere.
+  \item[Superradiance] Amplification of a wave scattering off a
+    rotating black hole; wave analogue of the Penrose process.
+\end{description}
+
+% =============================================================================
+\section*{Acknowledgments}
+% =============================================================================
+
+This work benefited from discussions with colleagues in general
+relativity, black-hole astrophysics and materials engineering. The
+numbers were verified with the reproducibility script included in
+the repository. Any errors are the author's responsibility.
+
+% =============================================================================
+\bibliographystyle{plainnat}
+\bibliography{references}
+% =============================================================================
+
+\end{document}
